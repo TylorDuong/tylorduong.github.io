@@ -11,13 +11,23 @@
 //     "run":  { "date","company","role","profileId","score",
 //               "breakdown": { "stack","impact","domain","ats","education" },
 //               "topGaps": ["RTOS","..."] },
-//     "gaps": [ { "skill","category","priority","source","note" }, ... ]
+//     "gaps": [ { "skill","category","priority","rank","source","note",
+//                 "resources":      [ { "label","url","type" }, ... ],
+//                 "certifications": [ { "label","url","provider" }, ... ] }, ... ],
+//     "projectIdeas": [ { "id","title","summary","closesGaps":[],
+//                         "usesExistingSkills":[],"stack":[],"difficulty","rank" }, ... ]
 //   }
+//
+// `resources`/`certifications` are the "how to close this gap" links shown in
+// the admin Skill Gaps tab (type ∈ course|docs|book|roadmap|tutorial|video).
+// `rank` is a 0–100 priority number (sortable). `projectIdeas` are buildable
+// projects that close several gaps at once; both feed the Skill Gaps tab.
 //
 // It upserts each gap into skill-gaps.json by normalized name (bumping a demand
 // counter, unioning the roles that wanted it, keeping the earliest firstSeen,
-// and PRESERVING a status the user has edited), appends the run, and regenerates
-// the human-readable SKILL_GAPS.md. History is never overwritten.
+// PRESERVING a status the user has edited, and filling in learning links only
+// when none are set yet), appends the run, and regenerates the human-readable
+// SKILL_GAPS.md. History is never overwritten.
 //
 // Both tracker files live at the repo root on purpose: they are personal career
 // meta, not site content, so they stay out of content/ and out of ENTITIES.
@@ -25,16 +35,42 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { renderView, byRank } from "../../../../tools/skill-gaps-view.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
-const DATA = join(ROOT, "skill-gaps.json");
-const VIEW = join(ROOT, "SKILL_GAPS.md");
+
+// Which portfolio's tracker to write. Default "swe" keeps the original file
+// names so every existing caller is unchanged; "game" routes to a parallel pair
+// so art/creative gaps never pollute the software learning plan.
+const TRACK_FILES = {
+  swe: { data: "skill-gaps.json", view: "SKILL_GAPS.md" },
+  game: { data: "skill-gaps-game.json", view: "SKILL_GAPS-GAME.md" },
+};
+
+/* ------------------------------------------------------------------ args */
+
+// Usage: gap-upsert.mjs <payload.json> [--track swe|game]
+const argv = process.argv.slice(2);
+let track = "swe";
+const positional = [];
+for (let i = 0; i < argv.length; i++) {
+  const a = argv[i];
+  if (a === "--track") track = argv[++i] || "swe";
+  else if (a.startsWith("--track=")) track = a.slice("--track=".length) || "swe";
+  else positional.push(a);
+}
+if (!TRACK_FILES[track]) {
+  console.error(`unknown --track "${track}" (expected swe|game)`);
+  process.exit(2);
+}
+const DATA = join(ROOT, TRACK_FILES[track].data);
+const VIEW = join(ROOT, TRACK_FILES[track].view);
 
 /* ------------------------------------------------------------------ payload */
 
-const payloadPath = process.argv[2];
+const payloadPath = positional[0];
 if (!payloadPath) {
-  console.error("usage: gap-upsert.mjs <payload.json>");
+  console.error("usage: gap-upsert.mjs <payload.json> [--track swe|game]");
   process.exit(2);
 }
 if (!existsSync(payloadPath)) {
@@ -50,14 +86,20 @@ try {
   process.exit(2);
 }
 
+// Two modes. An *evaluation* carries a `run` (a real job was scored) → incoming
+// gaps bump demand, union the role, and the run is appended. A *refresh* omits
+// `run` (the update-skill-gaps skill just re-ranking / regenerating ideas) →
+// incoming gaps only patch fields in place; nothing bumps demand or lands in the
+// evaluations table, so re-ranking never inflates the data.
 const run = payload.run;
-if (!run || !run.company || !run.role) {
+const isRefresh = !run;
+if (!isRefresh && (!run.company || !run.role)) {
   console.error("payload.run needs at least { company, role } — got none");
   process.exit(2);
 }
 const incomingGaps = Array.isArray(payload.gaps) ? payload.gaps : [];
-const today = run.date || new Date().toISOString().slice(0, 10);
-const roleLabel = `${run.role} @ ${run.company}`;
+const today = (run && run.date) || new Date().toISOString().slice(0, 10);
+const roleLabel = run ? `${run.role} @ ${run.company}` : null;
 
 /* ------------------------------------------------- existing data (CRLF-safe) */
 
@@ -92,9 +134,12 @@ for (const incoming of incomingGaps) {
   const existing = byName.get(key);
 
   if (existing) {
-    existing.demandCount = (existing.demandCount ?? 0) + 1;
-    existing.lastSeen = today;
-    existing.roles = [...new Set([...(existing.roles ?? []), roleLabel])];
+    // Demand + roles only move on a real evaluation, never on a refresh.
+    if (!isRefresh) {
+      existing.demandCount = (existing.demandCount ?? 0) + 1;
+      existing.lastSeen = today;
+      existing.roles = [...new Set([...(existing.roles ?? []), roleLabel])];
+    }
     // A sharper priority this time wins; a user-edited status is never reset.
     if (
       incoming.priority &&
@@ -104,19 +149,31 @@ for (const incoming of incomingGaps) {
     }
     if (incoming.category && !existing.category) existing.category = incoming.category;
     if (incoming.note) existing.note = incoming.note;
+    if (typeof incoming.rank === "number") existing.rank = incoming.rank;
+    // Learning links are filled only when none are set yet, so a later run (or a
+    // user's hand-picked links) is never regressed.
+    if (Array.isArray(incoming.resources) && !(existing.resources?.length)) {
+      existing.resources = incoming.resources;
+    }
+    if (Array.isArray(incoming.certifications) && !(existing.certifications?.length)) {
+      existing.certifications = incoming.certifications;
+    }
     bumped++;
   } else {
     const g = {
       skill: incoming.skill,
       category: incoming.category ?? "",
-      demandCount: 1,
+      demandCount: isRefresh ? 0 : 1,
       firstSeen: today,
       lastSeen: today,
-      roles: [roleLabel],
+      roles: roleLabel ? [roleLabel] : [],
       priority: incoming.priority ?? "medium",
+      rank: typeof incoming.rank === "number" ? incoming.rank : 0,
       status: incoming.status ?? "not-started",
       source: incoming.source ?? "jd",
       note: incoming.note ?? "",
+      resources: Array.isArray(incoming.resources) ? incoming.resources : [],
+      certifications: Array.isArray(incoming.certifications) ? incoming.certifications : [],
     };
     data.gaps.push(g);
     byName.set(key, g);
@@ -126,90 +183,62 @@ for (const incoming of incomingGaps) {
 
 /* --------------------------------------------------------------- append run */
 
-data.runs.push({
-  date: today,
-  company: run.company,
-  role: run.role,
-  profileId: run.profileId ?? null,
-  score: run.score ?? null,
-  breakdown: run.breakdown ?? null,
-  topGaps: Array.isArray(run.topGaps) ? run.topGaps : [],
-});
+// A refresh leaves the evaluations table untouched — only a scored job is a run.
+if (!isRefresh) {
+  data.runs.push({
+    date: today,
+    company: run.company,
+    role: run.role,
+    profileId: run.profileId ?? null,
+    score: run.score ?? null,
+    breakdown: run.breakdown ?? null,
+    topGaps: Array.isArray(run.topGaps) ? run.topGaps : [],
+  });
+}
 data.updated = today;
+// Stamp when the ranks/ideas were last recomputed by update-skill-gaps, so the
+// admin can flag "ranks are seeded defaults — not refreshed yet".
+if (isRefresh) data.lastRefreshed = today;
+
+/* ------------------------------------------------------- upsert project ideas */
+
+// Buildable projects that close several gaps at once. Upsert by id; a run that
+// re-sends an idea refreshes its fields, but ideas are never removed here.
+data.projectIdeas ??= [];
+const incomingIdeas = Array.isArray(payload.projectIdeas) ? payload.projectIdeas : [];
+if (incomingIdeas.length) {
+  const ideaById = new Map(data.projectIdeas.map((p) => [norm(p.id), p]));
+  for (const idea of incomingIdeas) {
+    const id = norm(idea.id);
+    if (!id) continue;
+    const existing = ideaById.get(id);
+    if (existing) {
+      Object.assign(existing, idea);
+    } else {
+      data.projectIdeas.push(idea);
+      ideaById.set(id, idea);
+    }
+  }
+}
 
 /* ------------------------------------------------------- order for readers */
 
-// Most-demanded first, then priority, then alphabetical — stable and obvious.
-const gapsSorted = [...data.gaps].sort(
-  (a, b) =>
-    (b.demandCount ?? 0) - (a.demandCount ?? 0) ||
-    (PRIORITY_RANK[a.priority] ?? 9) - (PRIORITY_RANK[b.priority] ?? 9) ||
-    String(a.skill).localeCompare(String(b.skill))
-);
-data.gaps = gapsSorted;
-
-const runsRecent = [...data.runs].slice(-12).reverse();
+// Highest rank first (demand/priority/name as tiebreaks) — one shared comparator.
+data.gaps = [...data.gaps].sort(byRank);
+data.projectIdeas = [...data.projectIdeas].sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0));
 
 /* -------------------------------------------------------------------- write */
 
 const writeJson = (path, obj) =>
   writeFileSync(path, (JSON.stringify(obj, null, 2) + "\n").replace(/\n/g, EOL), "utf8");
 
-const esc = (s) => String(s ?? "").replace(/\|/g, "\\|");
-
-function renderView() {
-  const L = [];
-  L.push("# Skill gaps — what to learn next");
-  L.push("");
-  L.push(
-    "> Generated by `.claude/skills/evaluate-job-accuracy/scripts/gap-upsert.mjs`. " +
-      "Every run of the `evaluate-job-accuracy` skill merges its findings here. " +
-      "**Edit `status` in `skill-gaps.json`, not this file** — it is overwritten on each run."
-  );
-  L.push("");
-  L.push(`_Last updated ${data.updated} · ${data.gaps.length} tracked gaps · ${data.runs.length} evaluations._`);
-  L.push("");
-
-  L.push("## Most-demanded gaps");
-  L.push("");
-  if (data.gaps.length) {
-    L.push("| Skill | Category | Demand | Priority | Status | Source | Seen for | Note |");
-    L.push("|---|---|---|---|---|---|---|---|");
-    for (const g of data.gaps) {
-      L.push(
-        `| ${esc(g.skill)} | ${esc(g.category)} | ${g.demandCount ?? 0} | ${esc(g.priority)} | ` +
-          `${esc(g.status)} | ${esc(g.source)} | ${esc((g.roles ?? []).join("; "))} | ${esc(g.note)} |`
-      );
-    }
-  } else {
-    L.push("_None recorded yet._");
-  }
-  L.push("");
-
-  L.push("## Recent evaluations");
-  L.push("");
-  if (runsRecent.length) {
-    L.push("| Date | Role | Score | Stack | Impact | Domain | ATS | Edu | Top gaps |");
-    L.push("|---|---|---|---|---|---|---|---|---|");
-    for (const r of runsRecent) {
-      const b = r.breakdown ?? {};
-      L.push(
-        `| ${esc(r.date)} | ${esc(r.role)} @ ${esc(r.company)} | ${r.score ?? "—"}/100 | ` +
-          `${b.stack ?? "—"} | ${b.impact ?? "—"} | ${b.domain ?? "—"} | ${b.ats ?? "—"} | ${b.education ?? "—"} | ` +
-          `${esc((r.topGaps ?? []).join("; "))} |`
-      );
-    }
-  } else {
-    L.push("_None recorded yet._");
-  }
-  L.push("");
-  return L.join(EOL);
-}
-
 writeJson(DATA, data);
-writeFileSync(VIEW, renderView(), "utf8");
+writeFileSync(VIEW, renderView(data, { eol: EOL }), "utf8");
 
 console.log(
-  `skill-gaps: +${added} new, ${bumped} bumped · ${data.gaps.length} tracked · ` +
-    `run ${roleLabel} scored ${run.score ?? "—"}/100`
+  isRefresh
+    ? `skill-gaps: refreshed · +${added} new, ${bumped} re-ranked · ${data.gaps.length} tracked · ` +
+        `${data.projectIdeas.length} project ideas`
+    : `skill-gaps: +${added} new, ${bumped} bumped · ${data.gaps.length} tracked · ` +
+        `run ${roleLabel} scored ${run.score ?? "—"}/100`
 );

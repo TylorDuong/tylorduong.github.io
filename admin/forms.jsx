@@ -6,6 +6,8 @@ import {
   PROJECT_KINDS,
   EXPERIENCE_KINDS,
   ACCENT_PRESETS,
+  ASSET_CATEGORIES,
+  ARTIFACT_TYPES,
   slugify,
   initials,
 } from "../tools/content-schema.js";
@@ -358,6 +360,177 @@ export function ExperienceForm({ rec, all, patch, ctx }) {
         labelOf={(e) => `${e.role} — ${e.company}`}
         scope="the timeline"
       />
+    </div>
+  );
+}
+
+/* -------------------------------------------------------- game artifacts */
+
+/**
+ * Repeatable editor for an asset's process artifacts (the breakdown stages).
+ * Image/Model stages take an upload (kind "game" → public/game/); Video/Audio
+ * stages take a URL (YouTube/Vimeo embed, or a hosted audio file). Order is the
+ * display order on the breakdown page, so up/down matter.
+ */
+function ArtifactEditor({ value = [], onChange, assetSlug }) {
+  const set = (i, delta) => onChange(value.map((x, j) => (j === i ? { ...x, ...delta } : x)));
+  const move = (i, d) => {
+    const next = [...value];
+    const j = i + d;
+    if (j < 0 || j >= next.length) return;
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+  const remove = (i) => onChange(value.filter((_, j) => j !== i));
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {value.map((art, i) => {
+        const isUpload = art.type === "image" || art.type === "model";
+        return (
+          <div key={i} style={{ border: "1px solid rgba(22,25,15,0.42)", padding: 10 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+              <div style={mono({ fontSize: 10, fontWeight: 700, color: C.muted, textTransform: "none", letterSpacing: "0.4px" })}>
+                {`Stage ${i + 1}${art.stage ? ` — ${art.stage}` : ""}`}
+              </div>
+              <div style={{ display: "flex", gap: 2 }}>
+                <MiniBtn onClick={() => move(i, -1)} disabled={i === 0} title="Move up">↑</MiniBtn>
+                <MiniBtn onClick={() => move(i, 1)} disabled={i === value.length - 1} title="Move down">↓</MiniBtn>
+                <MiniBtn onClick={() => remove(i)} title="Remove" danger>×</MiniBtn>
+              </div>
+            </div>
+            <div style={two}>
+              <Field label="Stage label">
+                <Text value={art.stage} onChange={(v) => set(i, { stage: v })} placeholder="Concept" />
+              </Field>
+              <Field label="Type">
+                <Select value={art.type} onChange={(v) => set(i, { type: v })} options={ARTIFACT_TYPES} />
+              </Field>
+            </div>
+            <Field label={isUpload ? "Image / still" : "URL"} hint={art.type === "model" ? "Upload a rendered still; a download link is shown for the model." : undefined}>
+              {isUpload ? (
+                <ImageDrop
+                  value={art.src}
+                  onChange={(v) => set(i, { src: v })}
+                  kind="game"
+                  suggestedName={`${assetSlug}-${slugify(art.stage || art.type || String(i + 1))}`}
+                />
+              ) : (
+                <Text
+                  value={art.src}
+                  onChange={(v) => set(i, { src: v })}
+                  placeholder={art.type === "video" ? "https://youtube.com/watch?v=…" : "https://…/track.mp3"}
+                />
+              )}
+            </Field>
+            <Field label="Caption" hint="Optional.">
+              <Text value={art.caption ?? ""} onChange={(v) => set(i, { caption: v })} />
+            </Field>
+          </div>
+        );
+      })}
+      <div>
+        <Button onClick={() => onChange([...value, { stage: "", type: "image", src: "", caption: "" }])}>
+          + Add artifact
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------- game asset */
+
+export function GameAssetForm({ rec, patch, ctx }) {
+  const errs = ctx.errorsFor(rec.id);
+  const slug = slugify(rec.title || rec.id || "asset");
+
+  return (
+    <div>
+      <div style={two}>
+        <Field label="Title" error={errs["title"]}>
+          <Text
+            value={rec.title}
+            onChange={(v) => {
+              const next = { title: v };
+              if (rec._isNew) next.id = slugify(v) || rec.id;
+              patch(next);
+            }}
+            placeholder="Forest Guardian"
+          />
+        </Field>
+        <Field label="Category" error={errs["category"]}>
+          <Select value={rec.category} onChange={(v) => patch({ category: v })} options={ASSET_CATEGORIES} />
+        </Field>
+      </div>
+
+      <div style={two}>
+        <Field label="Start" error={errs["start"]}>
+          <MonthInput value={rec.start} onChange={(v) => patch({ start: v })} />
+        </Field>
+        <Field label="End" error={errs["end"]} hint={`Reads "${yearLabel(rec.start, rec.end) || "—"}"`}>
+          <MonthInput value={rec.end} onChange={(v) => patch({ end: v })} allowPresent presentLabel="Ongoing" />
+        </Field>
+      </div>
+
+      <Field label="Accent" error={errs["accent"]}>
+        <Swatches value={rec.accent} onChange={(v) => patch({ accent: v })} />
+      </Field>
+
+      <Field label="Summary" hint="One line, shown on the gallery card.">
+        <Text value={rec.summary} onChange={(v) => patch({ summary: v })} />
+      </Field>
+
+      <Field label="Description" hint="Intro paragraph on the breakdown page.">
+        <Area value={rec.description} onChange={(v) => patch({ description: v })} rows={4} />
+      </Field>
+
+      <Field label="Cover image" error={errs["cover"]}>
+        <ImageDrop value={rec.cover} onChange={(v) => patch({ cover: v })} kind="game" suggestedName={`cover-${slug}`} />
+      </Field>
+
+      <Field label="Play / external link" error={errs["link"]} hint="Optional — e.g. the itch.io page. Shows a “Play ↗” button on the breakdown page.">
+        <Text value={rec.link} onChange={(v) => patch({ link: v })} placeholder="https://underscoreturt.itch.io/zomburgerz" />
+      </Field>
+
+      <Field label="Tools used" error={errs["tech"]} hint="Type to search. Game/art/audio tools live in the Skills tab.">
+        <TagInput
+          value={rec.tech || []}
+          onChange={(v) => patch({ tech: v })}
+          suggestions={ctx.allTech}
+          known={ctx.knownTech}
+          placeholder="Blender, Photoshop…"
+        />
+      </Field>
+
+      <Field label="Artifacts" error={errs["artifacts"]} hint="The process breakdown, in order (e.g. concept → model → texture → animation → audio).">
+        <ArtifactEditor value={rec.artifacts || []} onChange={(v) => patch({ artifacts: v })} assetSlug={slug} />
+      </Field>
+
+      <div style={two}>
+        <Field label="Include on game résumé">
+          <Select
+            value={rec.resume?.include === false ? "no" : "yes"}
+            onChange={(v) => patch({ resume: { ...rec.resume, include: v === "yes" } })}
+            options={[["yes", "Yes"], ["no", "No"]]}
+          />
+        </Field>
+        <Field label="Résumé order" hint="Lower first. Blank = by date.">
+          <Text
+            value={rec.resume?.order ?? ""}
+            onChange={(v) => patch({ resume: { ...rec.resume, order: v === "" ? null : Number(v) } })}
+            type="number"
+          />
+        </Field>
+      </div>
+
+      <Field label="Pin" hint="Overrides date ordering. Lower is earlier. Blank = chronological.">
+        <Text
+          value={rec.pin ?? ""}
+          onChange={(v) => patch({ pin: v === "" ? null : Number(v) })}
+          type="number"
+          style={{ ...input, width: 120 }}
+        />
+      </Field>
     </div>
   );
 }

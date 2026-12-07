@@ -12,6 +12,10 @@ export const ENTITIES = [
   "metrics",
   "profile",
   "resume-profiles",
+  // The creative / game-dev portfolio (/game). Shipped + admin-editable like the
+  // rest, but consumed by src/game/* instead of the main SWE site.
+  "game-assets",
+  "game-profile",
 ];
 
 export const YM_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -19,6 +23,10 @@ export const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 
 export const PROJECT_KINDS = ["personal", "enterprise"];
 export const EXPERIENCE_KINDS = ["work", "project", "hackathon", "competition", "leadership"];
+
+// Creative-work taxonomy for /game assets and their process artifacts.
+export const ASSET_CATEGORIES = ["Character", "Environment", "Prop", "Concept", "Model", "Music", "Other"];
+export const ARTIFACT_TYPES = ["image", "video", "audio", "model"];
 
 // Seeded from the palette already in use so new entries stay on-brand.
 // Auto-deriving a colour from a hash produces muddy near-duplicates.
@@ -56,7 +64,12 @@ const CATEGORY_HINTS = [
   [/(sql|postgres|mysql|mongo|supabase|firebase|prisma|redis|sqlite|express|fastapi|node)/i, "backend"],
   [/(aws|gcp|azure|vercel|docker|kubernetes|netlify|github|gitlab|\bgit\b|terraform|ci\/cd)/i, "cloud"],
   [/(torch|tensor|opencv|pandas|numpy|llm|gpt|gemini|openrouter|claude|yolo|vitpose|sklearn|keras)/i, "ai"],
-  [/(unity|unreal|arduino|raspberry|altium|autocad|blender|solidworks|vr|ar|iot|sensor)/i, "hardware"],
+  // Creative / game-dev tools — filed before the hardware hint so Unity/Blender
+  // land in the game portfolio categories rather than "Hardware & Design".
+  [/(unity|unreal|blender|maya|zbrush|godot|3ds\s?max|houdini)/i, "game-3d"],
+  [/(photoshop|procreate|substance|spine|clip\s?studio|aseprite|illustrator|krita)/i, "art-animation"],
+  [/(fl\s?studio|ableton|audacity|logic\s?pro|reaper|cubase|bandlab|soundtrap)/i, "audio"],
+  [/(arduino|raspberry|altium|autocad|openscad|solidworks|\bvr\b|\bar\b|iot|sensor)/i, "hardware"],
   [/(power\s?(bi|apps|platform)|sharepoint|n8n|zapier|salesforce|excel)/i, "enterprise"],
   [/^(python|javascript|typescript|java|c\+\+|c#|c\/c\+\+|go|rust|ruby|php|swift|kotlin|html|css|sql)$/i, "languages"],
 ];
@@ -280,6 +293,66 @@ export function validate(entity, doc) {
       // active may be "" only while there are no profiles yet.
       if (doc.active && !ids.has(doc.active)) {
         out.push(err("active", `active "${doc.active}" matches no profile id`));
+      }
+      break;
+    }
+
+    case "game-assets": {
+      if (!Array.isArray(doc)) return [err("", "game-assets must be an array")];
+      checkUniqueIds(doc, "game-assets", out);
+      doc.forEach((a, i) => {
+        const at = `game-assets[${i}]`;
+        if (!a.title?.trim()) out.push(err(`${at}.title`, "title is required"));
+        if (!ASSET_CATEGORIES.includes(a.category)) {
+          out.push(err(`${at}.category`, `category must be one of ${ASSET_CATEGORIES.join(", ")}`));
+        }
+        if (!HEX_RE.test(a.accent || "")) out.push(err(`${at}.accent`, "accent must be #rrggbb"));
+        if (a.cover && !String(a.cover).startsWith("/")) {
+          out.push(err(`${at}.cover`, "cover must be a site-root path starting with /"));
+        }
+        if (a.link && !/^https?:\/\//i.test(a.link)) {
+          out.push(err(`${at}.link`, "link must be a URL (http…) — e.g. the itch.io page"));
+        }
+        if (!Array.isArray(a.tech) || a.tech.length === 0) {
+          out.push(err(`${at}.tech`, "at least one tool/tech is required"));
+        }
+        checkPeriod(a, at, out);
+        if (!Array.isArray(a.artifacts) || a.artifacts.length === 0) {
+          out.push(err(`${at}.artifacts`, "at least one artifact is required"));
+        } else {
+          a.artifacts.forEach((art, ai) => {
+            const aat = `${at}.artifacts[${ai}]`;
+            if (!art.stage?.trim()) out.push(err(`${aat}.stage`, "stage label is required"));
+            if (!ARTIFACT_TYPES.includes(art.type)) {
+              out.push(err(`${aat}.type`, `type must be one of ${ARTIFACT_TYPES.join(", ")}`));
+            }
+            if (typeof art.src !== "string" || !art.src.trim()) {
+              out.push(err(`${aat}.src`, "src is required"));
+            } else if (!art.src.startsWith("/") && !/^https?:\/\//i.test(art.src)) {
+              out.push(err(`${aat}.src`, "src must be a site-root path (/…) or a URL (http…)"));
+            }
+            if (art.caption != null && typeof art.caption !== "string") {
+              out.push(err(`${aat}.caption`, "caption must be a string"));
+            }
+          });
+        }
+      });
+      break;
+    }
+
+    case "game-profile": {
+      if (typeof doc !== "object" || doc == null || Array.isArray(doc)) {
+        return [err("", "game-profile must be an object")];
+      }
+      if (!doc.name?.trim()) out.push(err("name", "name is required"));
+      if (doc.tagline != null && typeof doc.tagline !== "string") {
+        out.push(err("tagline", "tagline must be a string"));
+      }
+      if (doc.about != null && !Array.isArray(doc.about)) {
+        out.push(err("about", "about must be an array of paragraphs"));
+      }
+      if (doc.disciplines != null && !Array.isArray(doc.disciplines)) {
+        out.push(err("disciplines", "disciplines must be an array"));
       }
       break;
     }

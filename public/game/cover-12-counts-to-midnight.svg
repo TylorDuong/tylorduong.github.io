@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="12 Counts To Midnight placeholder cover">
+  <rect width="1200" height="900" fill="#4a3b8f"/>
+  <rect x="40" y="40" width="1120" height="820" fill="none" stroke="#ffffff" stroke-opacity="0.35"/>
+  <circle cx="600" cy="430" r="210" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
+  <line x1="600" y1="430" x2="600" y2="260" stroke="#ffffff" stroke-opacity="0.75" stroke-width="6"/>
+  <line x1="600" y1="430" x2="740" y2="470" stroke="#ffffff" stroke-opacity="0.5" stroke-width="5"/>
+  <circle cx="600" cy="430" r="12" fill="#ffffff"/>
+  <text x="80" y="120" font-family="'Space Mono', monospace" font-size="24" fill="#ffffff" fill-opacity="0.65" letter-spacing="3">GAME · PLACEHOLDER</text>
+  <text x="80" y="790" font-family="'Inter Tight', sans-serif" font-weight="600" font-size="60" fill="#ffffff">12 Counts To Midnight</text>
+</svg>

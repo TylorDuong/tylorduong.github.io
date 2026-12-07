@@ -1,0 +1,117 @@
+[
+  {
+    "id": "zomburgerz",
+    "title": "Zomburgerz",
+    "category": "Other",
+    "accent": "#5c8a3a",
+    "start": "2026-09",
+    "end": "2026-09",
+    "pin": 1,
+    "summary": "Zombie-meat food-truck sim — cook burgers from the undead.",
+    "description": "A game-jam cooking sim that flips the zombie trope: here, humans eat the zombies. You run the counter at the 4th-worst zombie-themed food truck in America — butchering zombie parts into burgers, keeping customers fed, and hiding where the meat really comes from, all set after a lab experiment left zombies loose in the forests. Built solo in Unity for NoPoly's Game Jam #1 (themes: Roles Reversed / Zombie). No generative AI was used. Note: release month is an estimate — confirm it in the admin Game Assets tab.",
+    "cover": "/game/cover-zomburgerz.svg",
+    "link": "https://underscoreturt.itch.io/zomburgerz",
+    "tech": ["Unity", "C#", "Pixel Art"],
+    "artifacts": [
+      { "stage": "Screenshot", "type": "image", "src": "/game/cover-zomburgerz.svg", "caption": "Placeholder — replace with real screenshots or a gameplay clip in the admin Game Assets tab." }
+    ],
+    "resume": { "include": true, "order": 1 }
+  },
+  {
+    "id": "12-counts-to-midnight",
+    "title": "12 Counts To Midnight",
+    "category": "Other",
+    "accent": "#4a3b8f",
+    "start": "2026-07",
+    "end": "2026-07",
+    "pin": 2,
+    "summary": "Movement-shooter bullet hell built in a weekend for GMTK Game Jam 2026.",
+    "description": "A fast, funny bullet-hell movement shooter made for GMTK Game Jam 2026. Dodge and weave through dense enemy fire as the clock counts down to midnight. Built in Unity with Ian Kung (co-developer) and Nico Castagna (art). No generative AI was used. Note: release month is an estimate — confirm it in the admin Game Assets tab.",
+    "cover": "/game/cover-12-counts-to-midnight.svg",
+    "link": "https://underscoreturt.itch.io/12-counts-to-midnight",
+    "tech": ["Unity", "C#", "Pixel Art"],
+    "artifacts": [
+      { "stage": "Screenshot", "type": "image", "src": "/game/cover-12-counts-to-midnight.svg", "caption": "Placeholder — replace with real screenshots or a gameplay clip in the admin Game Assets tab." }
+    ],
+    "resume": { "include": true, "order": 2 }
+  },
+  {
+    "id": "forest-guardian",
+    "title": "Forest Guardian",
+    "category": "Character",
+    "accent": "#2f7d4f",
+    "start": "2026-08",
+    "end": null,
+    "pin": 3,
+    "summary": "Moss-cloaked sentinel of an overgrown ruin — full character pipeline.",
+    "description": "A placeholder character asset walking through the full creation pipeline: silhouette exploration, high-poly sculpt, PBR texturing, a short idle animation, and a character theme. Replace with your real work in the admin Game Assets tab.",
+    "cover": "/game/_samples/cover-forest-guardian.svg",
+    "tech": ["Blender", "ZBrush", "Substance Painter", "Photoshop"],
+    "artifacts": [
+      { "stage": "Concept", "type": "image", "src": "/game/_samples/stage-concept.svg", "caption": "Initial silhouette and value pass." },
+      { "stage": "Model", "type": "image", "src": "/game/_samples/stage-model.svg", "caption": "High-poly sculpt, retopologized for animation." },
+      { "stage": "Texture", "type": "image", "src": "/game/_samples/stage-texture.svg", "caption": "PBR texturing — albedo, roughness, normal." },
+      { "stage": "Animation", "type": "video", "src": "https://www.youtube.com/watch?v=aqz-KE-bpKQ", "caption": "Idle loop (placeholder clip)." },
+      { "stage": "Audio", "type": "audio", "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", "caption": "Character theme (placeholder track)." }
+    ],
+    "resume": { "include": true, "order": 1 }
+  },
+  {
+    "id": "sunken-market",
+    "title": "Sunken Market",
+    "category": "Environment",
+    "accent": "#2563a8",
+    "start": "2026-06",
+    "end": "2026-07",
+    "pin": null,
+    "summary": "Flooded bazaar level — from thumbnail to lit final.",
+    "description": "A placeholder environment asset: a drowned marketplace. Shows the environment pipeline from concept thumbnail through grey-box blockout, texturing, and the final lit shot. Replace with your real work.",
+    "cover": "/game/_samples/cover-sunken-market.svg",
+    "tech": ["Unreal Engine", "Blender", "Substance Painter"],
+    "artifacts": [
+      { "stage": "Concept", "type": "image", "src": "/game/_samples/stage-concept.svg", "caption": "Mood thumbnail and layout." },
+      { "stage": "Blockout", "type": "image", "src": "/game/_samples/stage-blockout.svg", "caption": "Grey-box blockout for scale and flow." },
+      { "stage": "Texture", "type": "image", "src": "/game/_samples/stage-texture.svg", "caption": "Trim sheets and material pass." },
+      { "stage": "Final", "type": "image", "src": "/game/_samples/stage-final.svg", "caption": "Lit final beauty shot." }
+    ],
+    "resume": { "include": true, "order": 2 }
+  },
+  {
+    "id": "relic-compass",
+    "title": "Relic Compass",
+    "category": "Prop",
+    "accent": "#b4791f",
+    "start": "2026-05",
+    "end": "2026-05",
+    "pin": null,
+    "summary": "Ornate quest prop — game-ready hero asset.",
+    "description": "A placeholder hero prop: an enchanted navigation relic. Concept, game-ready model, and texturing. Replace with your real work.",
+    "cover": "/game/_samples/cover-relic-compass.svg",
+    "tech": ["Blender", "Substance Painter"],
+    "artifacts": [
+      { "stage": "Concept", "type": "image", "src": "/game/_samples/stage-concept.svg", "caption": "Orthographic concept." },
+      { "stage": "Model", "type": "image", "src": "/game/_samples/stage-model.svg", "caption": "Game-ready mesh under 10k tris." },
+      { "stage": "Texture", "type": "image", "src": "/game/_samples/stage-texture.svg", "caption": "Metal + enamel material study." }
+    ],
+    "resume": { "include": true, "order": 3 }
+  },
+  {
+    "id": "nightfall-theme",
+    "title": "Nightfall Theme",
+    "category": "Music",
+    "accent": "#6a4ca8",
+    "start": "2026-04",
+    "end": "2026-04",
+    "pin": null,
+    "summary": "Main-menu score — sketch to final mix.",
+    "description": "A placeholder original track written for a title screen. Shows a music artifact flow: a rough sketch, the score, and the final mix. Replace with your real work.",
+    "cover": "/game/_samples/cover-nightfall-theme.svg",
+    "tech": ["FL Studio", "Ableton Live"],
+    "artifacts": [
+      { "stage": "Sketch", "type": "audio", "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", "caption": "First idea / rough demo." },
+      { "stage": "Score", "type": "image", "src": "/game/_samples/stage-score.svg", "caption": "Lead sheet / arrangement." },
+      { "stage": "Final Mix", "type": "audio", "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3", "caption": "Mastered final (placeholder track)." }
+    ],
+    "resume": { "include": true, "order": 4 }
+  }
+]

@@ -847,6 +847,83 @@
       }
     },
     {
+      "id": "riot-games-data-engineering-intern",
+      "name": "Data Engineering Intern @ Riot Games",
+      "selection": {
+        "version": 1,
+        "hiddenProjects": [
+          "quotation-engine",
+          "assemblisim",
+          "oratori",
+          "fit2u",
+          "vibe",
+          "sir-model",
+          "mud",
+          "surgical-video-vlm",
+          "agat"
+        ],
+        "hiddenExperiences": [
+          "epics-moveright",
+          "devhacks-oratori",
+          "devilsinvent-assemblisim",
+          "devhacks-fit2u",
+          "devilsinvent-vibe",
+          "sunhacks-post-pals",
+          "asu-capstone-surgical-vlm",
+          "devilsinvent-agat"
+        ],
+        "hiddenSkills": {
+          "languages": [
+            "C#",
+            "HTML",
+            "CSS"
+          ],
+          "frontend": [
+            "React Native",
+            "Three.js",
+            "Tailwind CSS",
+            "Styled Components",
+            "Figma"
+          ],
+          "cloud": [
+            "Vercel"
+          ],
+          "ai": [
+            "PyTorch",
+            "OpenCV",
+            "Gemini API",
+            "OpenRouter",
+            "LLMs",
+            "VLMs",
+            "Transformers",
+            "Hugging Face",
+            "LLaVA",
+            "Ollama",
+            "Kalman Filter"
+          ],
+          "hardware": [
+            "Arduino",
+            "ESP32",
+            "ESP-NOW",
+            "Raspberry Pi",
+            "Altium Designer",
+            "AutoCAD",
+            "OpenSCAD"
+          ],
+          "enterprise": [
+            "Power Platform",
+            "Power BI",
+            "Power Apps",
+            "n8n",
+            "SharePoint"
+          ]
+        },
+        "hideSummary": false,
+        "hideCoursework": false,
+        "hiddenContact": []
+      }
+    },
+    {
       "id": "profile-1794071192505",
       "name": "CV",
       "selection": {

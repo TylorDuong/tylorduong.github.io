@@ -79,10 +79,23 @@ each missing skill record:
 - `category` — use `guessCategory(token)` from `tools/content-schema.js` as the hint
   (`languages` / `frontend` / `backend` / `cloud` / `ai` / `hardware` / `enterprise`).
 - `priority` — `high` / `medium` / `low` by how central it is to *this* role.
+- `rank` — a `0–100` priority number for sorting (job relevance × how it complements the
+  candidate's existing skills). A rough first pass is fine; the `update-skill-gaps` skill re-ranks
+  the whole set holistically later.
 - `source` — `jd` (written in the posting) or `inferred` (surfaced by your research).
 - `note` — one line on why it matters / where it came from.
+- `resources` — **1–2** concrete ways to start learning it, each `{ "label", "url", "type" }` with
+  `type` ∈ `course` / `docs` / `book` / `roadmap` / `tutorial` / `video`. Prefer canonical, stable,
+  mostly-free sources (official docs, a well-known course/book, a reputable tutorial). Use your
+  step-1/3 web research to pick current links.
+- `certifications` — **0–1** credential, `{ "label", "url", "provider" }`, **only where a real,
+  active certification exists** for the skill (e.g. AWS → AWS Certified Developer – Associate; Kafka
+  → Confluent Certified Developer; Linux → LFCS). Omit for skills with no genuine cert — don't invent
+  one.
 
-Don't list things the candidate already has. Keep it to what genuinely moves the next application.
+These `resources` / `certifications` are what the **Skill Gaps** tab in `/admin/` shows as the "how
+to close this gap" links, so they matter. Don't list things the candidate already has. Keep it to
+what genuinely moves the next application.
 
 ## 6. Record the run + gaps
 
@@ -90,6 +103,17 @@ Write a payload JSON to a temp file with the Write tool, then run the bookkeepin
 
 ```
 node .claude/skills/evaluate-job-accuracy/scripts/gap-upsert.mjs <payload.json>
+```
+
+**Creative / game-dev roles use a separate track.** If the role is art/creative
+(concept art, 3D, game design, music — not software), add `--track game` so the
+gaps land in `skill-gaps-game.json` / `SKILL_GAPS-GAME.md` instead of the SWE
+tracker, and score against `content/game-assets.json` + the game skill
+categories (Game & 3D / Art & Animation / Audio) rather than the SWE content.
+This keeps art gaps (e.g. "digital painting") out of the software learning plan.
+
+```
+node .claude/skills/evaluate-job-accuracy/scripts/gap-upsert.mjs <payload.json> --track game
 ```
 
 Payload shape:
@@ -106,8 +130,13 @@ Payload shape:
     "topGaps": ["RTOS", "Embedded Linux / Yocto", "Multithreading in C++"]
   },
   "gaps": [
-    { "skill": "RTOS", "category": "hardware", "priority": "high", "source": "inferred",
-      "note": "Core to Qualcomm embedded SWE; not written in the JD." }
+    { "skill": "RTOS", "category": "hardware", "priority": "high", "rank": 80, "source": "inferred",
+      "note": "Core to Qualcomm embedded SWE; not written in the JD.",
+      "resources": [
+        { "label": "FreeRTOS documentation", "url": "https://www.freertos.org/Documentation/00-Overview", "type": "docs" },
+        { "label": "Mastering the FreeRTOS Real-Time Kernel", "url": "https://www.freertos.org/Documentation/02-Kernel/07-Books-and-manual/01-RTOS_book", "type": "book" }
+      ],
+      "certifications": [] }
   ]
 }
 ```
@@ -117,9 +146,10 @@ Payload shape:
   `education`. They should sum to `score`.
 
 The script upserts each gap by normalized name (bumps a demand counter, unions the roles that
-wanted it, keeps the earliest `firstSeen`, and **preserves any `status` the user has edited** —
-`learning` / `done` never get reset), appends the run, and regenerates `SKILL_GAPS.md`. Running it
-again for another role accumulates; it never overwrites history.
+wanted it, keeps the earliest `firstSeen`, **preserves any `status` the user has edited** —
+`learning` / `done` never get reset — and **fills `resources` / `certifications` only when the gap
+has none yet**, so your hand-picked links are never regressed), appends the run, and regenerates
+`SKILL_GAPS.md`. Running it again for another role accumulates; it never overwrites history.
 
 ## 7. Report and verify
 
@@ -127,8 +157,9 @@ Tell the user:
 
 - the **score table** and the **total / 100**, dimension by dimension,
 - the **top 3–5 gaps** with a one-line why each, flagged `JD` vs `inferred`,
-- that `SKILL_GAPS.md` was updated (and that they edit `status` in `skill-gaps.json` to mark a
-  skill `learning` / `done`).
+- that `SKILL_GAPS.md` was updated, and that they can view the gaps + suggested learning
+  resources/certifications and mark each `learning` / `done` in the **Skill Gaps** tab of `/admin/`
+  (or by editing `status` in `skill-gaps.json`).
 
 Then run the shared content check — it should be unchanged, since this skill writes no content:
 

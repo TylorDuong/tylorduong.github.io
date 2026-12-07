@@ -1,10 +1,11 @@
 {
-  "_comment": "`ignored` holds tech tags used on projects/experiences that are deliberately not skills (project descriptors like \"Hackathon\"). They stop the admin from prompting about them.",
+  "_comment": "`ignored` holds tech tags used on projects/experiences that are deliberately not skills (project descriptors like \"Hackathon\"). They stop the admin from prompting about them. `portfolio` tags a category to a portfolio: \"swe\" (default) shows on the main site, \"game\" shows on /game. allTech still unions everything for admin autocomplete.",
   "ignored": [],
   "categories": [
     {
       "id": "languages",
       "label": "Languages",
+      "portfolio": "swe",
       "items": [
         "Python",
         "JavaScript",
@@ -14,12 +15,14 @@
         "Java",
         "SQL",
         "HTML",
-        "CSS"
+        "CSS",
+        "PowerShell"
       ]
     },
     {
       "id": "frontend",
       "label": "Frontend & Mobile",
+      "portfolio": "swe",
       "items": [
         "React",
         "Next.js",
@@ -27,12 +30,15 @@
         "Three.js",
         "Tailwind CSS",
         "Styled Components",
-        "Figma"
+        "Figma",
+        "Vite",
+        "Electron"
       ]
     },
     {
       "id": "backend",
       "label": "Backend & Databases",
+      "portfolio": "swe",
       "items": [
         "Node.js",
         "Express.js",
@@ -40,15 +46,20 @@
         "WebSockets",
         "PostgreSQL",
         "MySQL",
+        "SQLite",
         "MongoDB",
         "Supabase",
         "Firebase",
-        "Zod"
+        "Prisma",
+        "Zod",
+        ".NET",
+        "JWT"
       ]
     },
     {
       "id": "cloud",
       "label": "Cloud & DevOps",
+      "portfolio": "swe",
       "items": [
         "AWS",
         "GCP",
@@ -56,12 +67,14 @@
         "Vercel",
         "Docker",
         "Git",
-        "GitHub"
+        "GitHub",
+        "GitHub Actions"
       ]
     },
     {
       "id": "ai",
       "label": "AI & Data",
+      "portfolio": "swe",
       "items": [
         "PyTorch",
         "OpenCV",
@@ -81,27 +94,65 @@
     {
       "id": "hardware",
       "label": "Hardware & Design",
+      "portfolio": "swe",
       "items": [
-        "Unity",
         "Arduino",
         "ESP32",
         "ESP-NOW",
         "Raspberry Pi",
         "Altium Designer",
         "AutoCAD",
-        "OpenSCAD",
-        "Blender"
+        "OpenSCAD"
       ]
     },
     {
       "id": "enterprise",
       "label": "Enterprise Tools",
+      "portfolio": "swe",
       "items": [
         "Power Platform",
         "Power BI",
         "Power Apps",
         "n8n",
-        "SharePoint"
+        "SharePoint",
+        "Postman",
+        "Jira",
+        "Confluence",
+        "Notion"
+      ]
+    },
+    {
+      "id": "game-3d",
+      "label": "Game & 3D",
+      "portfolio": "game",
+      "items": [
+        "Unity",
+        "Unreal Engine",
+        "Blender",
+        "Maya",
+        "ZBrush"
+      ]
+    },
+    {
+      "id": "art-animation",
+      "label": "Art & Animation",
+      "portfolio": "game",
+      "items": [
+        "Photoshop",
+        "Procreate",
+        "Substance Painter",
+        "Spine",
+        "Clip Studio Paint"
+      ]
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "portfolio": "game",
+      "items": [
+        "FL Studio",
+        "Ableton Live",
+        "Audacity"
       ]
     }
   ]

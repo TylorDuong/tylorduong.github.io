@@ -1,0 +1,24 @@
+{
+  "name": "Tylor Duong",
+  "kicker": "Creative — Game Dev / 3D / Concept Art / Music",
+  "tagline": "Characters, worlds, and the sound they live in.",
+  "about": [
+    "A parallel practice to the software work: designing game characters and environments end to end — from the first silhouette sketch through modeling, texturing, animation, and the music that scores them.",
+    "This is placeholder copy. Replace it in the admin Game Profile tab once the real work is in."
+  ],
+  "disciplines": [
+    "Concept Art",
+    "3D Modeling",
+    "Game Design",
+    "Music & Sound"
+  ],
+  "links": {
+    "artstation": "",
+    "youtube": "",
+    "itch": "https://underscoreturt.itch.io"
+  },
+  "resumeUrl": "/game-resume/",
+  "contact": {
+    "email": "tylorduong1@gmail.com"
+  }
+}

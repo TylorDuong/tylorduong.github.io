@@ -1,0 +1,63 @@
+# Refresh the skill-gap tracker online, with no local machine.
+#
+# Runs the `update-skill-gaps` skill headless (Claude Code CLI) to recompute each
+# gap's numeric rank and regenerate the project ideas, then commits the updated
+# skill-gaps.json + SKILL_GAPS.md. That push fires deploy.yml, so the deployed
+# /admin/ Skill Gaps tab shows the new numbers in ~1–2 min.
+#
+# Trigger it two ways:
+#   • GitHub UI → Actions → "Refresh skill gaps" → Run workflow
+#   • the "Refresh gaps & ideas" button in the deployed /admin/ Skill Gaps tab
+#     (dispatches this workflow via the Actions API using your PAT)
+#
+# REQUIRED one-time setup (cannot be done from the repo):
+#   Settings → Secrets and variables → Actions → New repository secret
+#     ANTHROPIC_API_KEY = sk-ant-...   (console.anthropic.com → API keys; prepaid credits)
+#   The PAT used in the admin must also carry Actions: write to dispatch it.
+
+name: Refresh skill gaps
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-gaps
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Run the update-skill-gaps skill
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          claude -p "Run the update-skill-gaps skill to recompute every gap's numeric rank and refresh the project ideas, then run the gap-upsert script so skill-gaps.json and SKILL_GAPS.md are rewritten. Do not touch any file under content/ or src/." \
+            --dangerously-skip-permissions
+
+      - name: Commit the refreshed tracker
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add skill-gaps.json SKILL_GAPS.md
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Refresh skill gaps (rank + project ideas) via update-skill-gaps"
+            git push
+          fi

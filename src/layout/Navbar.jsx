@@ -97,6 +97,22 @@ export function Navbar({ active, go, onGallery, galleryActive, menuOpen, openMen
                   {label}
                 </button>
               ))}
+              {/* Portfolio toggle — the creative/game-dev site is a separate
+                  Vite entry at /game/, so this is a full-page link. */}
+              <a
+                href="/game/"
+                className="dp-underline-hover"
+                style={{
+                  fontFamily: F.body,
+                  fontSize: 15,
+                  fontWeight: 400,
+                  color: C.paper,
+                  textDecoration: "none",
+                  transition: "color 0.25s",
+                }}
+              >
+                Creative ↗
+              </a>
             </div>
 
             <Hover
@@ -206,6 +222,22 @@ export function Navbar({ active, go, onGallery, galleryActive, menuOpen, openMen
           Gallery
           <span aria-hidden="true">→</span>
         </button>
+
+        <a
+          href="/game/"
+          style={{
+            alignSelf: "flex-start",
+            marginBottom: 24,
+            fontFamily: F.tight,
+            fontSize: 26,
+            fontWeight: 500,
+            letterSpacing: "-0.5px",
+            color: C.paper,
+            textDecoration: "none",
+          }}
+        >
+          Creative ↗
+        </a>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
           {LINKS.map(([key, label], i) => (

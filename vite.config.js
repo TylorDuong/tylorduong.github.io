@@ -31,6 +31,11 @@ export default defineConfig({
         resume: path.resolve(__dirname, 'resume/index.html'),
         cv: path.resolve(__dirname, 'cv/index.html'),
         admin: path.resolve(__dirname, 'admin/index.html'),
+        // The creative / game-dev portfolio and its own print résumé — separate
+        // static paths (/game/, /game-resume/) with their own white/minimal
+        // theme, sharing src/lib + src/data utilities but never admin code.
+        game: path.resolve(__dirname, 'game/index.html'),
+        gameResume: path.resolve(__dirname, 'game-resume/index.html'),
       },
     },
   },

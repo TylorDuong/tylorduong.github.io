@@ -25,7 +25,11 @@ const GH = "https://api.github.com";
 
 // Mirrors UPLOAD_DIRS in tools/vite-plugin-admin.js so the deployed and local
 // backends drop images in the same place.
-const UPLOAD_DIRS = { projects: "public/projects", avatars: "public/avatars" };
+const UPLOAD_DIRS = { projects: "public/projects", avatars: "public/avatars", game: "public/game" };
+// Career-meta trackers, by track ("swe" | "game"). Mirror of GAP_FILES/APP_FILES
+// in tools/vite-plugin-admin.js.
+const GAP_FILE = { swe: "skill-gaps.json", game: "skill-gaps-game.json" };
+const APP_FILE = { swe: "applications.json", game: "applications-game.json" };
 const EXT_FOR = { "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp" };
 
 /* ------------------------------------------------------------- base64 (utf-8) */
@@ -118,6 +122,52 @@ export const githubApi = {
       method: "PUT",
       body: {
         message: `Update ${entity}.json via admin`,
+        content: utf8ToB64(JSON.stringify(doc, null, 2) + "\n"),
+        sha: sha || undefined,
+        branch: REPO.branch,
+      },
+    });
+    return { ok: true, mtimeMs: res.content.sha };
+  },
+
+  // skill-gaps.json is tracked at the repo root (career meta, not a content
+  // entity). The deployed admin reads it for the Skill Gaps tab; writing it
+  // back is intentionally not wired here — status edits happen in the local
+  // admin, to keep career-meta commits out of the deploy trigger.
+  async gaps(track = "swe") {
+    const { text, sha } = await readFile(GAP_FILE[track] || GAP_FILE.swe);
+    return { doc: JSON.parse(text), mtimeMs: sha };
+  },
+
+  async saveGaps() {
+    throw new Error("Skill-gap status editing is available in the local admin (npm run admin).");
+  },
+
+  // Kick off the refresh-gaps GitHub Actions workflow, which runs the
+  // update-skill-gaps skill headless (Claude) and commits the result. Needs the
+  // token to carry Actions: write, and the ANTHROPIC_API_KEY repo secret to be set.
+  async refreshGaps() {
+    await gh("/actions/workflows/refresh-gaps.yml/dispatches", {
+      method: "POST",
+      body: { ref: REPO.branch },
+    });
+    return { ok: true, dispatched: true };
+  },
+
+  // applications.json — the job registry. Unlike the gaps file, the deployed
+  // admin DOES write this: queuing a job from anywhere is the whole point. The
+  // commit triggers a deploy; the queued jobs are then processed by running the
+  // process-jobs skill (local Claude Code or claude.ai/code).
+  async applications(track = "swe") {
+    const { text, sha } = await readFile(APP_FILE[track] || APP_FILE.swe);
+    return { doc: JSON.parse(text), mtimeMs: sha };
+  },
+
+  async saveApplications(doc, sha, track = "swe") {
+    const res = await gh(`/contents/${APP_FILE[track] || APP_FILE.swe}`, {
+      method: "PUT",
+      body: {
+        message: "Queue/update jobs via admin",
         content: utf8ToB64(JSON.stringify(doc, null, 2) + "\n"),
         sha: sha || undefined,
         branch: REPO.branch,

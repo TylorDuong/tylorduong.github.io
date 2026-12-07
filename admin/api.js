@@ -44,6 +44,15 @@ const localApi = {
   loadAll: () => req("/content"),
   load: (entity) => req(`/content/${entity}`),
   save: (entity, doc, mtimeMs) => req(`/content/${entity}`, { method: "PUT", body: { doc, mtimeMs } }),
+  // Career-meta trackers take a track ("swe" | "game") so the admin can view
+  // either portfolio's gaps/jobs. Default "swe" keeps the original routes.
+  gaps: (track = "swe") => req(`/gaps${track === "game" ? "?track=game" : ""}`),
+  saveGaps: (doc, mtimeMs, track = "swe") => req(`/gaps${track === "game" ? "?track=game" : ""}`, { method: "PUT", body: { doc, mtimeMs } }),
+  // Only reachable from the deployed admin (the button is PROD-only); locally you
+  // run the /update-skill-gaps skill in Claude Code instead.
+  refreshGaps: () => Promise.reject(new Error("Run /update-skill-gaps in Claude Code to refresh locally.")),
+  applications: (track = "swe") => req(`/applications${track === "game" ? "?track=game" : ""}`),
+  saveApplications: (doc, mtimeMs, track = "swe") => req(`/applications${track === "game" ? "?track=game" : ""}`, { method: "PUT", body: { doc, mtimeMs } }),
   assets: (kind) => req(`/assets?kind=${encodeURIComponent(kind)}`),
   status: () => req("/status"),
   publish: (opts) => req("/publish", { method: "POST", body: opts }),

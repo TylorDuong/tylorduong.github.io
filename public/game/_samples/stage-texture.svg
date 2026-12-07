@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Texture stage placeholder">
+  <rect width="1600" height="1000" fill="#f4f3f0"/>
+  <rect x="1" y="1" width="1598" height="998" fill="none" stroke="#e0ded8"/>
+  <g fill="#e6e3dc">
+    <rect x="560" y="300" width="230" height="230"/>
+    <rect x="810" y="300" width="230" height="230"/>
+    <rect x="560" y="550" width="230" height="110"/>
+    <rect x="810" y="550" width="230" height="110"/>
+  </g>
+  <text x="800" y="860" text-anchor="middle" font-family="'Space Mono', monospace" font-size="40" fill="#b4b0a6" letter-spacing="4">TEXTURE — PLACEHOLDER</text>
+</svg>

@@ -8,6 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { ENTITIES, validate } from "./content-schema.js";
+import { renderView } from "./skill-gaps-view.js";
+import { renderApplications } from "./applications-view.js";
 
 const API = "/__admin/api";
 const MAX_UPLOAD = 8 * 1024 * 1024;
@@ -29,7 +31,21 @@ const IMAGE_TYPES = new Map([
 const UPLOAD_DIRS = new Map([
   ["projects", "public/projects"],
   ["avatars", "public/avatars"],
+  ["game", "public/game"],
 ]);
+
+// Career-meta trackers come in two tracks: "swe" (the originals) and "game"
+// (the creative portfolio). Selected per request via ?track=game; anything else
+// falls back to swe so existing callers are unchanged. [json, markdown].
+const GAP_FILES = {
+  swe: ["skill-gaps.json", "SKILL_GAPS.md"],
+  game: ["skill-gaps-game.json", "SKILL_GAPS-GAME.md"],
+};
+const APP_FILES = {
+  swe: ["applications.json", "APPLICATIONS.md"],
+  game: ["applications-game.json", "APPLICATIONS-GAME.md"],
+};
+const trackOf = (url) => (url.searchParams.get("track") === "game" ? "game" : "swe");
 
 /* ------------------------------------------------------------- utilities */
 
@@ -144,6 +160,26 @@ export function adminPlugin() {
     return { doc: JSON.parse(raw), mtimeMs: fs.statSync(file).mtimeMs };
   };
 
+  // skill-gaps.json is career meta at the repo root — NOT a content entity, so
+  // it gets its own read/write path and never touches ENTITIES or the build.
+  // Parameterized by track ("swe" | "game").
+  const gapsFile = (track = "swe") => path.join(root, GAP_FILES[track][0]);
+  const gapsViewFile = (track = "swe") => path.join(root, GAP_FILES[track][1]);
+  const readGaps = (track = "swe") => {
+    const file = gapsFile(track);
+    const raw = fs.readFileSync(file, "utf8");
+    return { doc: JSON.parse(raw), mtimeMs: fs.statSync(file).mtimeMs };
+  };
+
+  // applications.json — job-application registry, same root/career-meta rules.
+  const appsFile = (track = "swe") => path.join(root, APP_FILES[track][0]);
+  const appsViewFile = (track = "swe") => path.join(root, APP_FILES[track][1]);
+  const readApps = (track = "swe") => {
+    const file = appsFile(track);
+    const raw = fs.readFileSync(file, "utf8");
+    return { doc: JSON.parse(raw), mtimeMs: fs.statSync(file).mtimeMs };
+  };
+
   // Single-flight publish state, streamed to the UI over SSE.
   const publish = { running: false, log: [], clients: new Set(), startedAt: null, result: null };
 
@@ -224,6 +260,59 @@ export function adminPlugin() {
             if (errors.length) return json(res, 422, { errors });
 
             writeFileAtomic(root, file, JSON.stringify(doc, null, 2) + "\n");
+            return json(res, 200, { ok: true, mtimeMs: fs.statSync(file).mtimeMs });
+          }
+
+          /* ------------------------------------------------------ GET /gaps */
+          if (method === "GET" && route === "/gaps") {
+            return json(res, 200, readGaps(trackOf(url)));
+          }
+
+          /* ------------------------------------------------------ PUT /gaps */
+          if (method === "PUT" && route === "/gaps") {
+            const track = trackOf(url);
+            const file = gapsFile(track);
+            const body = JSON.parse((await readBody(req)).toString("utf8"));
+            const doc = body.doc;
+
+            // Optimistic concurrency: refuse to clobber a file an evaluate run (or
+            // a second tab / hand edit) changed since the editor loaded it.
+            const current = fs.statSync(file).mtimeMs;
+            if (body.mtimeMs != null && Math.abs(body.mtimeMs - current) > 1) {
+              return json(res, 409, {
+                error: "file changed on disk since it was loaded",
+                mtimeMs: current,
+              });
+            }
+
+            // Keep CRLF if the file on disk uses it (matches gap-upsert.mjs).
+            const eol = fs.readFileSync(file, "utf8").includes("\r\n") ? "\r\n" : "\n";
+            writeFileAtomic(root, file, (JSON.stringify(doc, null, 2) + "\n").replace(/\n/g, eol));
+            // Regenerate the human-readable view from the same renderer the skill uses.
+            writeFileAtomic(root, gapsViewFile(track), renderView(doc, { eol }));
+            return json(res, 200, { ok: true, mtimeMs: fs.statSync(file).mtimeMs });
+          }
+
+          /* ----------------------------------------------- GET /applications */
+          if (method === "GET" && route === "/applications") {
+            return json(res, 200, readApps(trackOf(url)));
+          }
+
+          /* ----------------------------------------------- PUT /applications */
+          if (method === "PUT" && route === "/applications") {
+            const track = trackOf(url);
+            const file = appsFile(track);
+            const body = JSON.parse((await readBody(req)).toString("utf8"));
+            const doc = body.doc;
+
+            const current = fs.statSync(file).mtimeMs;
+            if (body.mtimeMs != null && Math.abs(body.mtimeMs - current) > 1) {
+              return json(res, 409, { error: "file changed on disk since it was loaded", mtimeMs: current });
+            }
+
+            const eol = fs.readFileSync(file, "utf8").includes("\r\n") ? "\r\n" : "\n";
+            writeFileAtomic(root, file, (JSON.stringify(doc, null, 2) + "\n").replace(/\n/g, eol));
+            writeFileAtomic(root, appsViewFile(track), renderApplications(doc, { eol }));
             return json(res, 200, { ok: true, mtimeMs: fs.statSync(file).mtimeMs });
           }
 

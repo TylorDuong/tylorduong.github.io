@@ -165,7 +165,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "Amazon's coding OA + technical loop are medium/hard LeetCode (BFS/DFS, trees, DP, heaps, sliding window); candidate has DSA fundamentals + competition exposure but should drill contest-level algorithms."
+      "note": "Amazon's coding OA + technical loop are medium/hard LeetCode (BFS/DFS, trees, DP, heaps, sliding window); candidate has DSA fundamentals + competition exposure but should drill contest-level algorithms.",
+      "resources": [
+        {
+          "label": "NeetCode 150 — patterns & practice",
+          "url": "https://neetcode.io/practice",
+          "type": "roadmap"
+        },
+        {
+          "label": "CP-Algorithms (segment trees, graphs, DP)",
+          "url": "https://cp-algorithms.com/",
+          "type": "docs"
+        }
+      ],
+      "rank": 79
     },
     {
       "skill": "Distributed systems & high-availability design at scale",
@@ -181,7 +194,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "Preferred qual asks for distributed computing programs and systems; candidate has a deployed 40k-user product (Yber) and real-time multi-node work (AGAT) but no large-scale HA distributed infra design."
+      "note": "Preferred qual asks for distributed computing programs and systems; candidate has a deployed 40k-user product (Yber) and real-time multi-node work (AGAT) but no large-scale HA distributed infra design.",
+      "resources": [
+        {
+          "label": "MIT 6.5840 Distributed Systems",
+          "url": "https://pdos.csail.mit.edu/6.824/",
+          "type": "course"
+        },
+        {
+          "label": "Designing Data-Intensive Applications (Kleppmann)",
+          "url": "https://dataintensive.net/",
+          "type": "book"
+        }
+      ],
+      "rank": 79
     },
     {
       "skill": "Amazon Leadership Principles (STAR behavioral)",
@@ -196,7 +222,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "Workstyles assessment + roughly half the interview loop score against the 16 Leadership Principles; disciplined STAR stories (Ownership, Dive Deep, Customer Obsession) are the biggest lever and don't appear on the portfolio."
+      "note": "Workstyles assessment + roughly half the interview loop score against the 16 Leadership Principles; disciplined STAR stories (Ownership, Dive Deep, Customer Obsession) are the biggest lever and don't appear on the portfolio.",
+      "resources": [
+        {
+          "label": "Amazon Leadership Principles",
+          "url": "https://www.amazon.jobs/content/en/our-workplace/leadership-principles",
+          "type": "docs"
+        },
+        {
+          "label": "Interviewing at Amazon (STAR prep)",
+          "url": "https://www.amazon.jobs/content/en/how-we-hire/interviewing-at-amazon",
+          "type": "docs"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "AWS cloud services (Lambda/DynamoDB/S3/EC2)",
@@ -211,7 +250,27 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "SysDE builds and operates on AWS primitives; candidate's hosting is GCP/Supabase/Vercel and the AWS skill tag is nominal — no hands-on Lambda/DynamoDB/S3/EC2 service depth."
+      "note": "SysDE builds and operates on AWS primitives; candidate's hosting is GCP/Supabase/Vercel and the AWS skill tag is nominal — no hands-on Lambda/DynamoDB/S3/EC2 service depth.",
+      "resources": [
+        {
+          "label": "AWS Skill Builder",
+          "url": "https://skillbuilder.aws/",
+          "type": "course"
+        },
+        {
+          "label": "AWS Lambda Developer Guide",
+          "url": "https://docs.aws.amazon.com/lambda/",
+          "type": "docs"
+        }
+      ],
+      "certifications": [
+        {
+          "label": "AWS Certified Developer – Associate",
+          "url": "https://aws.amazon.com/certification/certified-developer-associate/",
+          "provider": "AWS"
+        }
+      ],
+      "rank": 79
     },
     {
       "skill": "CI/CD & operational excellence (on-call, monitoring)",
@@ -226,7 +285,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "JD centers on building systems/processes that enable other builders through automation, plus operating a supportable service; candidate deploys via Vercel/GitHub but shows no CI/CD pipelines, observability, or on-call/operational experience."
+      "note": "JD centers on building systems/processes that enable other builders through automation, plus operating a supportable service; candidate deploys via Vercel/GitHub but shows no CI/CD pipelines, observability, or on-call/operational experience.",
+      "resources": [
+        {
+          "label": "GitHub Actions documentation",
+          "url": "https://docs.github.com/actions",
+          "type": "docs"
+        },
+        {
+          "label": "Google SRE Book",
+          "url": "https://sre.google/sre-book/table-of-contents/",
+          "type": "book"
+        }
+      ],
+      "rank": 79
     },
     {
       "skill": "Spring Boot",
@@ -241,7 +313,27 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "JD names Spring as an example open-source technology; candidate has Java (competition-level) but no Spring/Spring Boot."
+      "note": "JD names Spring as an example open-source technology; candidate has Java (competition-level) but no Spring/Spring Boot.",
+      "resources": [
+        {
+          "label": "Spring Boot official guides",
+          "url": "https://spring.io/guides",
+          "type": "docs"
+        },
+        {
+          "label": "Spring Academy",
+          "url": "https://spring.academy/",
+          "type": "course"
+        }
+      ],
+      "certifications": [
+        {
+          "label": "Spring Certified Professional",
+          "url": "https://spring.academy/",
+          "provider": "VMware Tanzu"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "Open-source contributions",
@@ -256,7 +348,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "jd",
-      "note": "Basic qual expects experience with open-source technologies (Linux/Spring/React); candidate uses React and has public repos but no visible contributions to external open-source projects."
+      "note": "Basic qual expects experience with open-source technologies (Linux/Spring/React); candidate uses React and has public repos but no visible contributions to external open-source projects.",
+      "resources": [
+        {
+          "label": "First Contributions",
+          "url": "https://firstcontributions.github.io/",
+          "type": "tutorial"
+        },
+        {
+          "label": "GitHub Open Source Guides",
+          "url": "https://opensource.guide/",
+          "type": "docs"
+        }
+      ],
+      "rank": 64
     },
     {
       "skill": "ARM assembly",
@@ -270,7 +375,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "ARMv7/v8 assembly literacy expected; no assembly on the portfolio."
+      "note": "ARMv7/v8 assembly literacy expected; no assembly on the portfolio.",
+      "resources": [
+        {
+          "label": "Azeria Labs — Writing ARM Assembly",
+          "url": "https://azeria-labs.com/writing-arm-assembly-part-1/",
+          "type": "tutorial"
+        },
+        {
+          "label": "Arm Developer documentation",
+          "url": "https://developer.arm.com/documentation",
+          "type": "docs"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "Bare-metal firmware & device drivers",
@@ -284,7 +402,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "ISRs, hardware/software interfaces — the daily work of the role; portfolio embedded work is app-level."
+      "note": "ISRs, hardware/software interfaces — the daily work of the role; portfolio embedded work is app-level.",
+      "resources": [
+        {
+          "label": "Bare-metal programming guide (cpq)",
+          "url": "https://github.com/cpq/bare-metal-programming-guide",
+          "type": "tutorial"
+        },
+        {
+          "label": "Making Embedded Systems (White)",
+          "url": "https://www.oreilly.com/library/view/making-embedded-systems/9781449308889/",
+          "type": "book"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "DO-178C / safety-critical avionics SDLC",
@@ -298,7 +429,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "Honeywell avionics software is developed/verified/documented under DO-178C; candidate has aviation prototypes (AGAT/VIBE) but no safety-critical certification process exposure."
+      "note": "Honeywell avionics software is developed/verified/documented under DO-178C; candidate has aviation prototypes (AGAT/VIBE) but no safety-critical certification process exposure.",
+      "resources": [
+        {
+          "label": "DO-178C overview",
+          "url": "https://en.wikipedia.org/wiki/DO-178C",
+          "type": "docs"
+        },
+        {
+          "label": "AFuzion DO-178C training resources",
+          "url": "https://afuzion.com/",
+          "type": "course"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "Embedded Linux / Yocto",
@@ -312,7 +456,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "Kernel/driver + Yocto build system expected for Qualcomm platform software."
+      "note": "Kernel/driver + Yocto build system expected for Qualcomm platform software.",
+      "resources": [
+        {
+          "label": "Yocto Project documentation",
+          "url": "https://docs.yoctoproject.org/",
+          "type": "docs"
+        },
+        {
+          "label": "Bootlin Embedded Linux training",
+          "url": "https://bootlin.com/training/embedded-linux/",
+          "type": "course"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "Fraud / Risk Modeling (imbalanced data)",
@@ -326,7 +483,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "PayPal's signature ML application — supervised classification on highly imbalanced payments data; absent from the portfolio."
+      "note": "PayPal's signature ML application — supervised classification on highly imbalanced payments data; absent from the portfolio.",
+      "resources": [
+        {
+          "label": "imbalanced-learn documentation",
+          "url": "https://imbalanced-learn.org/",
+          "type": "docs"
+        },
+        {
+          "label": "Kaggle — Credit Card Fraud Detection",
+          "url": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+          "type": "tutorial"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "Java concurrency & internals",
@@ -340,7 +510,27 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "Interviews press HashMap internals, Collections framework, GC tuning, and multithreading; candidate's Java is competition-level only."
+      "note": "Interviews press HashMap internals, Collections framework, GC tuning, and multithreading; candidate's Java is competition-level only.",
+      "resources": [
+        {
+          "label": "Jenkov Java Concurrency Tutorial",
+          "url": "https://jenkov.com/tutorials/java-concurrency/index.html",
+          "type": "tutorial"
+        },
+        {
+          "label": "Java Concurrency in Practice (Goetz)",
+          "url": "https://jcip.net/",
+          "type": "book"
+        }
+      ],
+      "certifications": [
+        {
+          "label": "Oracle Certified Professional: Java SE 17 Developer",
+          "url": "https://education.oracle.com/java-se-17-developer/pexam_1Z0-829",
+          "provider": "Oracle"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "Kafka (message queueing)",
@@ -354,7 +544,27 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "Named in research as a core PayPal distributed pattern for async/event-driven payment flows; not in the portfolio."
+      "note": "Named in research as a core PayPal distributed pattern for async/event-driven payment flows; not in the portfolio.",
+      "resources": [
+        {
+          "label": "Confluent — Apache Kafka 101",
+          "url": "https://developer.confluent.io/courses/apache-kafka/events/",
+          "type": "course"
+        },
+        {
+          "label": "Apache Kafka documentation",
+          "url": "https://kafka.apache.org/documentation/",
+          "type": "docs"
+        }
+      ],
+      "certifications": [
+        {
+          "label": "Confluent Certified Developer for Apache Kafka",
+          "url": "https://www.confluent.io/certification/",
+          "provider": "Confluent"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "Kotlin",
@@ -368,7 +578,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "Android track's named proficiency (Kotlin or Java); candidate has Java but no Kotlin/Android."
+      "note": "Android track's named proficiency (Kotlin or Java); candidate has Java but no Kotlin/Android.",
+      "resources": [
+        {
+          "label": "Kotlin documentation",
+          "url": "https://kotlinlang.org/docs/home.html",
+          "type": "docs"
+        },
+        {
+          "label": "Android Basics with Compose",
+          "url": "https://developer.android.com/courses/android-basics-compose/course",
+          "type": "course"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "Linux / Unix systems programming & shell scripting",
@@ -382,7 +605,27 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "Basic qual names Linux as the open-source expectation and the preferred quals ask for OOP on Unix-like OS; SysDE work is Linux-native (services, shell automation, troubleshooting). Candidate uses Linux SBCs (Raspberry Pi) but shows no systems programming, services, or shell/ops depth."
+      "note": "Basic qual names Linux as the open-source expectation and the preferred quals ask for OOP on Unix-like OS; SysDE work is Linux-native (services, shell automation, troubleshooting). Candidate uses Linux SBCs (Raspberry Pi) but shows no systems programming, services, or shell/ops depth.",
+      "resources": [
+        {
+          "label": "The Linux Command Line (Shotts)",
+          "url": "https://linuxcommand.org/tlcl.php",
+          "type": "book"
+        },
+        {
+          "label": "Linux Journey",
+          "url": "https://linuxjourney.com/",
+          "type": "tutorial"
+        }
+      ],
+      "certifications": [
+        {
+          "label": "Linux Foundation Certified Sysadmin (LFCS)",
+          "url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/",
+          "provider": "Linux Foundation"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "MLOps / Model Deployment & Monitoring",
@@ -396,7 +639,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "JD asks for scalable ML pipelines + production deployment/monitoring; candidate deploys apps but shows no model serving/monitoring/feature-store tooling."
+      "note": "JD asks for scalable ML pipelines + production deployment/monitoring; candidate deploys apps but shows no model serving/monitoring/feature-store tooling.",
+      "resources": [
+        {
+          "label": "Made With ML — MLOps course",
+          "url": "https://madewithml.com/",
+          "type": "course"
+        },
+        {
+          "label": "Google — MLOps continuous delivery",
+          "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+          "type": "docs"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "Multithreading primitives (mutexes, semaphores, context switching)",
@@ -410,7 +666,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "JD names multi-threaded programming; no concurrency-primitive work shown."
+      "note": "JD names multi-threaded programming; no concurrency-primitive work shown.",
+      "resources": [
+        {
+          "label": "OSTEP — Concurrency chapters (free)",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+          "type": "book"
+        },
+        {
+          "label": "The Little Book of Semaphores",
+          "url": "https://greenteapress.com/wp/semaphores/",
+          "type": "book"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "Native Mobile Development (iOS/Android SDK)",
@@ -424,7 +693,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "The role builds native iOS/Android apps; candidate's mobile exposure is React Native + responsive web only — no UIKit/SwiftUI/Jetpack."
+      "note": "The role builds native iOS/Android apps; candidate's mobile exposure is React Native + responsive web only — no UIKit/SwiftUI/Jetpack.",
+      "resources": [
+        {
+          "label": "Apple — Develop in Swift Tutorials",
+          "url": "https://developer.apple.com/tutorials/develop-in-swift",
+          "type": "tutorial"
+        },
+        {
+          "label": "Android — Jetpack Compose courses",
+          "url": "https://developer.android.com/courses",
+          "type": "course"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "ROS / robotics middleware",
@@ -438,7 +720,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "Amazon Robotics SysDE teams build around ROS / robotics middleware; candidate has robotics-adjacent perception (YOLOv8/ViTPose++) and state estimation (Kalman) but no ROS, robotics frameworks, or manipulation stack."
+      "note": "Amazon Robotics SysDE teams build around ROS / robotics middleware; candidate has robotics-adjacent perception (YOLOv8/ViTPose++) and state estimation (Kalman) but no ROS, robotics frameworks, or manipulation stack.",
+      "resources": [
+        {
+          "label": "ROS 2 tutorials",
+          "url": "https://docs.ros.org/en/humble/Tutorials.html",
+          "type": "docs"
+        },
+        {
+          "label": "Articulated Robotics",
+          "url": "https://articulatedrobotics.xyz/",
+          "type": "video"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "RTOS",
@@ -452,7 +747,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "FreeRTOS/VxWorks/ThreadX — core to Qualcomm embedded SWE; absent from the JD but central at interview."
+      "note": "FreeRTOS/VxWorks/ThreadX — core to Qualcomm embedded SWE; absent from the JD but central at interview.",
+      "resources": [
+        {
+          "label": "FreeRTOS documentation",
+          "url": "https://www.freertos.org/Documentation/00-Overview",
+          "type": "docs"
+        },
+        {
+          "label": "Mastering the FreeRTOS Real-Time Kernel",
+          "url": "https://www.freertos.org/Documentation/02-Kernel/07-Books-and-manual/01-RTOS_book",
+          "type": "book"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "RTOS (VxWorks / INTEGRITY / Deos)",
@@ -466,7 +774,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "inferred",
-      "note": "Avionics runs on real-time OSes; candidate's embedded work is bare-metal ESP32/Arduino with no RTOS."
+      "note": "Avionics runs on real-time OSes; candidate's embedded work is bare-metal ESP32/Arduino with no RTOS.",
+      "resources": [
+        {
+          "label": "Wind River VxWorks overview",
+          "url": "https://www.windriver.com/products/vxworks",
+          "type": "docs"
+        },
+        {
+          "label": "FreeRTOS fundamentals (transferable)",
+          "url": "https://www.freertos.org/Documentation/00-Overview",
+          "type": "docs"
+        }
+      ],
+      "rank": 63
     },
     {
       "skill": "scikit-learn",
@@ -480,7 +801,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "Named ML framework in the JD; candidate's ML is all PyTorch/HF deep learning — no classical/tabular ML toolkit."
+      "note": "Named ML framework in the JD; candidate's ML is all PyTorch/HF deep learning — no classical/tabular ML toolkit.",
+      "resources": [
+        {
+          "label": "scikit-learn User Guide",
+          "url": "https://scikit-learn.org/stable/user_guide.html",
+          "type": "docs"
+        },
+        {
+          "label": "Kaggle — Intro to Machine Learning",
+          "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+          "type": "course"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "Swift",
@@ -494,7 +828,20 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "iOS track's named proficiency and a Minimum Qualification; candidate has only React Native, no native iOS."
+      "note": "iOS track's named proficiency and a Minimum Qualification; candidate has only React Native, no native iOS.",
+      "resources": [
+        {
+          "label": "The Swift Programming Language",
+          "url": "https://docs.swift.org/swift-book/",
+          "type": "docs"
+        },
+        {
+          "label": "100 Days of SwiftUI",
+          "url": "https://www.hackingwithswift.com/100/swiftui",
+          "type": "course"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "TCP/IP networking & IP protocols (DNS, DHCP, NTP, SMTP, SNMP)",
@@ -508,7 +855,27 @@
       "priority": "high",
       "status": "not-started",
       "source": "jd",
-      "note": "Preferred qual lists TCP/IP fundamentals + DNS/DHCP/NTP/SMTP/SNMP; this is a core SysDE pillar (Linux/networking troubleshooting). Candidate's networking is app-level (WebSockets, ESP-NOW) with no IP-protocol operations."
+      "note": "Preferred qual lists TCP/IP fundamentals + DNS/DHCP/NTP/SMTP/SNMP; this is a core SysDE pillar (Linux/networking troubleshooting). Candidate's networking is app-level (WebSockets, ESP-NOW) with no IP-protocol operations.",
+      "resources": [
+        {
+          "label": "Beej's Guide to Network Programming",
+          "url": "https://beej.us/guide/bgnet/",
+          "type": "tutorial"
+        },
+        {
+          "label": "Computer Networking: A Top-Down Approach",
+          "url": "https://gaia.cs.umass.edu/kurose_ross/",
+          "type": "book"
+        }
+      ],
+      "certifications": [
+        {
+          "label": "CompTIA Network+",
+          "url": "https://www.comptia.org/certifications/network",
+          "provider": "CompTIA"
+        }
+      ],
+      "rank": 71
     },
     {
       "skill": "Avionics architectures (ARINC 653 / IMA / ARINC 429)",
@@ -522,7 +889,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "inferred",
-      "note": "JD/research value knowledge of avionics architectures and platforms; not in candidate's background."
+      "note": "JD/research value knowledge of avionics architectures and platforms; not in candidate's background.",
+      "resources": [
+        {
+          "label": "ARINC 653 overview",
+          "url": "https://en.wikipedia.org/wiki/ARINC_653",
+          "type": "docs"
+        },
+        {
+          "label": "ARINC 429 tutorial (AIM)",
+          "url": "https://www.aim-online.com/products-overview/tutorials/arinc-429-tutorial/",
+          "type": "tutorial"
+        }
+      ],
+      "rank": 48
     },
     {
       "skill": "Bit manipulation & memory management",
@@ -536,7 +916,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "inferred",
-      "note": "Qualcomm interviews over-index on bit-ops and memory vs peers; worth drilling."
+      "note": "Qualcomm interviews over-index on bit-ops and memory vs peers; worth drilling.",
+      "resources": [
+        {
+          "label": "LeetCode — Bit Manipulation card",
+          "url": "https://leetcode.com/explore/learn/card/bit-manipulation/",
+          "type": "tutorial"
+        },
+        {
+          "label": "Hacker's Delight (Warren)",
+          "url": "https://en.wikipedia.org/wiki/Hacker%27s_Delight",
+          "type": "book"
+        }
+      ],
+      "rank": 48
     },
     {
       "skill": "Caching strategies (Redis)",
@@ -550,7 +943,27 @@
       "priority": "medium",
       "status": "not-started",
       "source": "inferred",
-      "note": "Distributed caching for scalability/performance is an emphasized interview + design topic; not present."
+      "note": "Distributed caching for scalability/performance is an emphasized interview + design topic; not present.",
+      "resources": [
+        {
+          "label": "Redis University",
+          "url": "https://university.redis.com/",
+          "type": "course"
+        },
+        {
+          "label": "Redis documentation",
+          "url": "https://redis.io/docs/latest/",
+          "type": "docs"
+        }
+      ],
+      "certifications": [
+        {
+          "label": "Redis Certified Developer",
+          "url": "https://redis.io/university/certification/",
+          "provider": "Redis"
+        }
+      ],
+      "rank": 48
     },
     {
       "skill": "Core Data",
@@ -564,7 +977,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "inferred",
-      "note": "iOS persistence; recurring PayPal iOS interview topic (research), not in the JD text."
+      "note": "iOS persistence; recurring PayPal iOS interview topic (research), not in the JD text.",
+      "resources": [
+        {
+          "label": "Apple — Core Data documentation",
+          "url": "https://developer.apple.com/documentation/coredata",
+          "type": "docs"
+        },
+        {
+          "label": "Hacking with Swift — Core Data",
+          "url": "https://www.hackingwithswift.com/read/38/overview-of-core-data",
+          "type": "tutorial"
+        }
+      ],
+      "rank": 48
     },
     {
       "skill": "JTAG / GDB low-level debugging",
@@ -578,7 +1004,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "inferred",
-      "note": "Hardware debugging with JTAG/GDB is a repeated interview theme."
+      "note": "Hardware debugging with JTAG/GDB is a repeated interview theme.",
+      "resources": [
+        {
+          "label": "GDB documentation",
+          "url": "https://sourceware.org/gdb/documentation/",
+          "type": "docs"
+        },
+        {
+          "label": "OpenOCD User's Guide (JTAG)",
+          "url": "https://openocd.org/doc/html/index.html",
+          "type": "docs"
+        }
+      ],
+      "rank": 48
     },
     {
       "skill": "Linux networking (bridging, routing)",
@@ -592,7 +1031,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "jd",
-      "note": "JD explicitly lists bridging/routing in Linux; ESP-NOW/WebSockets is app-level networking only."
+      "note": "JD explicitly lists bridging/routing in Linux; ESP-NOW/WebSockets is app-level networking only.",
+      "resources": [
+        {
+          "label": "Linux Advanced Routing & Traffic Control HOWTO",
+          "url": "https://lartc.org/",
+          "type": "docs"
+        },
+        {
+          "label": "Julia Evans — networking posts & zines",
+          "url": "https://jvns.ca/",
+          "type": "tutorial"
+        }
+      ],
+      "rank": 56
     },
     {
       "skill": "Microservices & REST API design at scale",
@@ -606,7 +1058,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "inferred",
-      "note": "Candidate has REST (FastAPI/Express) but not microservice architecture or API design for high-throughput systems."
+      "note": "Candidate has REST (FastAPI/Express) but not microservice architecture or API design for high-throughput systems.",
+      "resources": [
+        {
+          "label": "microservices.io — pattern catalog",
+          "url": "https://microservices.io/patterns/index.html",
+          "type": "docs"
+        },
+        {
+          "label": "Building Microservices (Newman)",
+          "url": "https://samnewman.io/books/building_microservices_2nd_edition/",
+          "type": "book"
+        }
+      ],
+      "rank": 48
     },
     {
       "skill": "MISRA C / bare-metal driver development",
@@ -620,7 +1085,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "inferred",
-      "note": "Production embedded avionics C follows MISRA coding standards and driver-level discipline; candidate has C/C++ but not safety-coding-standard practice."
+      "note": "Production embedded avionics C follows MISRA coding standards and driver-level discipline; candidate has C/C++ but not safety-coding-standard practice.",
+      "resources": [
+        {
+          "label": "MISRA C overview",
+          "url": "https://misra.org.uk/misra-c/",
+          "type": "docs"
+        },
+        {
+          "label": "Barr Group — Embedded C Coding Standard",
+          "url": "https://barrgroup.com/embedded-systems/books/embedded-c-coding-standard",
+          "type": "book"
+        }
+      ],
+      "rank": 48
     },
     {
       "skill": "Motion planning & controls",
@@ -634,7 +1112,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "jd",
-      "note": "Preferred robotics qual (motion planning, controls, path planning, autonomous navigation); candidate's AGAT collision-avoidance (TCAS + Kalman) is adjacent but not formal planning/control algorithms."
+      "note": "Preferred robotics qual (motion planning, controls, path planning, autonomous navigation); candidate's AGAT collision-avoidance (TCAS + Kalman) is adjacent but not formal planning/control algorithms.",
+      "resources": [
+        {
+          "label": "Planning Algorithms (LaValle, free)",
+          "url": "http://lavalle.pl/planning/",
+          "type": "book"
+        },
+        {
+          "label": "Modern Robotics specialization (Coursera)",
+          "url": "https://www.coursera.org/specializations/modernrobotics",
+          "type": "course"
+        }
+      ],
+      "rank": 56
     },
     {
       "skill": "Multi-core / multi-processor systems",
@@ -648,7 +1139,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "jd",
-      "note": "JD preferred qual; SoC multi-core scheduling not demonstrated."
+      "note": "JD preferred qual; SoC multi-core scheduling not demonstrated.",
+      "resources": [
+        {
+          "label": "OSTEP — multiprocessor scheduling (free)",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+          "type": "book"
+        },
+        {
+          "label": "Is Parallel Programming Hard? (McKenney)",
+          "url": "https://mirrors.edge.kernel.org/pub/linux/kernel/people/paulmck/perfbook/perfbook.html",
+          "type": "book"
+        }
+      ],
+      "rank": 56
     },
     {
       "skill": "Multithreaded / Async Programming",
@@ -662,7 +1166,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "jd",
-      "note": "iOS track asks for multithreaded, asynchronous code (GCD/async-await); no explicit concurrency evidence."
+      "note": "iOS track asks for multithreaded, asynchronous code (GCD/async-await); no explicit concurrency evidence.",
+      "resources": [
+        {
+          "label": "Apple — Swift Concurrency docs",
+          "url": "https://developer.apple.com/documentation/swift/concurrency",
+          "type": "docs"
+        },
+        {
+          "label": "Hacking with Swift — Concurrency",
+          "url": "https://www.hackingwithswift.com/quick-start/concurrency",
+          "type": "tutorial"
+        }
+      ],
+      "rank": 56
     },
     {
       "skill": "ORM (Hibernate / JPA)",
@@ -676,7 +1193,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "jd",
-      "note": "Named DB/ORM frameworks for the iOS track; candidate uses query/ODM layers but no Hibernate/JPA."
+      "note": "Named DB/ORM frameworks for the iOS track; candidate uses query/ODM layers but no Hibernate/JPA.",
+      "resources": [
+        {
+          "label": "Baeldung — Learn JPA & Hibernate",
+          "url": "https://www.baeldung.com/learn-jpa-hibernate",
+          "type": "tutorial"
+        },
+        {
+          "label": "Hibernate ORM documentation",
+          "url": "https://hibernate.org/orm/documentation/",
+          "type": "docs"
+        }
+      ],
+      "rank": 56
     },
     {
       "skill": "Payments / fintech domain (idempotency, transaction integrity)",
@@ -690,7 +1220,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "inferred",
-      "note": "Idempotency in payment processing and transaction integrity are core to PayPal's domain; no fintech experience in the portfolio."
+      "note": "Idempotency in payment processing and transaction integrity are core to PayPal's domain; no fintech experience in the portfolio.",
+      "resources": [
+        {
+          "label": "Stripe — Idempotent requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests",
+          "type": "docs"
+        },
+        {
+          "label": "DDIA — Transactions chapter (Kleppmann)",
+          "url": "https://dataintensive.net/",
+          "type": "book"
+        }
+      ],
+      "rank": 48
     },
     {
       "skill": "Requirements-based verification & testing",
@@ -704,7 +1247,27 @@
       "priority": "medium",
       "status": "not-started",
       "source": "inferred",
-      "note": "DO-178C work is test- and documentation-heavy (requirements-based V&V, structural coverage); candidate shows prototyping but little formal test/V&V."
+      "note": "DO-178C work is test- and documentation-heavy (requirements-based V&V, structural coverage); candidate shows prototyping but little formal test/V&V.",
+      "resources": [
+        {
+          "label": "DO-178C verification overview",
+          "url": "https://en.wikipedia.org/wiki/DO-178C",
+          "type": "docs"
+        },
+        {
+          "label": "ISTQB Foundation syllabus",
+          "url": "https://www.istqb.org/",
+          "type": "docs"
+        }
+      ],
+      "certifications": [
+        {
+          "label": "ISTQB Certified Tester — Foundation Level",
+          "url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+          "provider": "ISTQB"
+        }
+      ],
+      "rank": 48
     },
     {
       "skill": "Statistics & Probability",
@@ -718,7 +1281,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "jd",
-      "note": "JD min qual names statistical concepts + data analysis; no explicit statistics/experiment-design evidence."
+      "note": "JD min qual names statistical concepts + data analysis; no explicit statistics/experiment-design evidence.",
+      "resources": [
+        {
+          "label": "Khan Academy — Statistics & Probability",
+          "url": "https://www.khanacademy.org/math/statistics-probability",
+          "type": "course"
+        },
+        {
+          "label": "Think Stats 2e (free)",
+          "url": "https://greenteapress.com/wp/think-stats-2e/",
+          "type": "book"
+        }
+      ],
+      "rank": 56
     },
     {
       "skill": "System performance optimization (cache/micro-arch)",
@@ -732,7 +1308,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "jd",
-      "note": "JD asks for perf optimization; metrics shown are business, not latency/memory."
+      "note": "JD asks for perf optimization; metrics shown are business, not latency/memory.",
+      "resources": [
+        {
+          "label": "Brendan Gregg — Systems Performance",
+          "url": "https://www.brendangregg.com/systems-performance-2nd-edition-book.html",
+          "type": "book"
+        },
+        {
+          "label": "What Every Programmer Should Know About Memory",
+          "url": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf",
+          "type": "docs"
+        }
+      ],
+      "rank": 56
     },
     {
       "skill": "TensorFlow",
@@ -746,7 +1335,20 @@
       "priority": "medium",
       "status": "not-started",
       "source": "jd",
-      "note": "Named alongside scikit-learn; PyTorch is an accepted 'or similar' but TF is explicitly listed."
+      "note": "Named alongside scikit-learn; PyTorch is an accepted 'or similar' but TF is explicitly listed.",
+      "resources": [
+        {
+          "label": "TensorFlow tutorials",
+          "url": "https://www.tensorflow.org/tutorials",
+          "type": "docs"
+        },
+        {
+          "label": "DeepLearning.AI TensorFlow Developer (Coursera)",
+          "url": "https://www.coursera.org/professional-certificates/tensorflow-in-practice",
+          "type": "course"
+        }
+      ],
+      "rank": 56
     },
     {
       "skill": "Big Data (Spark / Hadoop / Hive)",
@@ -760,7 +1362,27 @@
       "priority": "low",
       "status": "not-started",
       "source": "inferred",
-      "note": "PayPal ML at scale touches Hadoop/MapReduce/Hive/Spark for data processing; nice-to-have for an intern."
+      "note": "PayPal ML at scale touches Hadoop/MapReduce/Hive/Spark for data processing; nice-to-have for an intern.",
+      "resources": [
+        {
+          "label": "Learning Spark, 2nd Ed. (free ebook)",
+          "url": "https://www.databricks.com/resources/ebook/learning-spark",
+          "type": "book"
+        },
+        {
+          "label": "Apache Spark documentation",
+          "url": "https://spark.apache.org/docs/latest/",
+          "type": "docs"
+        }
+      ],
+      "certifications": [
+        {
+          "label": "Databricks Certified Associate Developer for Apache Spark",
+          "url": "https://www.databricks.com/learn/certification/apache-spark-developer-associate",
+          "provider": "Databricks"
+        }
+      ],
+      "rank": 33
     },
     {
       "skill": "Bitbucket / formal change management",
@@ -774,7 +1396,20 @@
       "priority": "low",
       "status": "not-started",
       "source": "jd",
-      "note": "JD explicitly values software configuration management and change management practices; candidate has Git/GitHub but not Bitbucket or a formal change-management process."
+      "note": "JD explicitly values software configuration management and change management practices; candidate has Git/GitHub but not Bitbucket or a formal change-management process.",
+      "resources": [
+        {
+          "label": "Atlassian — Git/Bitbucket tutorials",
+          "url": "https://www.atlassian.com/git/tutorials",
+          "type": "tutorial"
+        },
+        {
+          "label": "Atlassian — Change management guide",
+          "url": "https://www.atlassian.com/itsm/change-management",
+          "type": "docs"
+        }
+      ],
+      "rank": 41
     },
     {
       "skill": "Objective-C",
@@ -788,7 +1423,20 @@
       "priority": "low",
       "status": "not-started",
       "source": "jd",
-      "note": "Legacy iOS alternative to Swift named in the iOS track."
+      "note": "Legacy iOS alternative to Swift named in the iOS track.",
+      "resources": [
+        {
+          "label": "Apple — Programming with Objective-C",
+          "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html",
+          "type": "docs"
+        },
+        {
+          "label": "Ry's Objective-C Tutorial",
+          "url": "https://www.rypress.com/tutorials/objective-c/index",
+          "type": "tutorial"
+        }
+      ],
+      "rank": 41
     },
     {
       "skill": "Perforce",
@@ -802,7 +1450,272 @@
       "priority": "low",
       "status": "not-started",
       "source": "inferred",
-      "note": "Qualcomm uses Perforce alongside Git for version control."
+      "note": "Qualcomm uses Perforce alongside Git for version control.",
+      "resources": [
+        {
+          "label": "Perforce (Helix Core) user guide",
+          "url": "https://www.perforce.com/manuals/p4guide/",
+          "type": "docs"
+        },
+        {
+          "label": "Helix Core — getting started",
+          "url": "https://www.perforce.com/products/helix-core",
+          "type": "docs"
+        }
+      ],
+      "rank": 33
+    }
+  ],
+  "projectIdeas": [
+    {
+      "id": "distributed-job-queue",
+      "title": "Distributed job queue",
+      "rank": 90,
+      "difficulty": "ambitious",
+      "summary": "A horizontally-scalable task queue with at-least-once delivery, retries, and a monitoring dashboard.",
+      "closesGaps": [
+        "Distributed systems & high-availability design at scale",
+        "Kafka (message queueing)",
+        "Caching strategies (Redis)",
+        "Microservices & REST API design at scale",
+        "CI/CD & operational excellence (on-call, monitoring)",
+        "Linux / Unix systems programming & shell scripting"
+      ],
+      "usesExistingSkills": [
+        "Node.js",
+        "Docker",
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "stack": [
+        "Go",
+        "Redis",
+        "Postgres",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "id": "aws-serverless-analytics",
+      "title": "AWS-native serverless analytics API",
+      "rank": 88,
+      "difficulty": "intermediate",
+      "summary": "A link-shortener + click analytics service built entirely on AWS primitives with IaC and CI/CD.",
+      "closesGaps": [
+        "AWS cloud services (Lambda/DynamoDB/S3/EC2)",
+        "CI/CD & operational excellence (on-call, monitoring)",
+        "Distributed systems & high-availability design at scale",
+        "Microservices & REST API design at scale"
+      ],
+      "usesExistingSkills": [
+        "Node.js",
+        "TypeScript",
+        "React"
+      ],
+      "stack": [
+        "AWS Lambda",
+        "DynamoDB",
+        "S3",
+        "CloudWatch",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "id": "spring-ledger-api",
+      "title": "Spring Boot ledger / payments API",
+      "rank": 85,
+      "difficulty": "ambitious",
+      "summary": "A double-entry ledger service with idempotent money movement, event streaming, and a cache layer.",
+      "closesGaps": [
+        "Spring Boot",
+        "Payments / fintech domain (idempotency, transaction integrity)",
+        "Java concurrency & internals",
+        "Kafka (message queueing)",
+        "Caching strategies (Redis)",
+        "ORM (Hibernate / JPA)"
+      ],
+      "usesExistingSkills": [
+        "Java",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "stack": [
+        "Spring Boot",
+        "Kafka",
+        "Redis",
+        "Postgres",
+        "Hibernate"
+      ]
+    },
+    {
+      "id": "fraud-detection-service",
+      "title": "Fraud-detection ML service",
+      "rank": 84,
+      "difficulty": "intermediate",
+      "summary": "A supervised classifier on heavily imbalanced transaction data, served and monitored like production.",
+      "closesGaps": [
+        "Fraud / Risk Modeling (imbalanced data)",
+        "scikit-learn",
+        "MLOps / Model Deployment & Monitoring",
+        "Statistics & Probability",
+        "TensorFlow"
+      ],
+      "usesExistingSkills": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "FastAPI",
+        "Docker"
+      ],
+      "stack": [
+        "scikit-learn",
+        "imbalanced-learn",
+        "MLflow",
+        "FastAPI",
+        "Docker"
+      ]
+    },
+    {
+      "id": "rtos-sensor-firmware",
+      "title": "RTOS sensor firmware",
+      "rank": 80,
+      "difficulty": "intermediate",
+      "summary": "A multi-task ESP32 firmware using an RTOS scheduler, mutex/semaphore-guarded shared state, and a custom driver.",
+      "closesGaps": [
+        "RTOS",
+        "Multithreading primitives (mutexes, semaphores, context switching)",
+        "Bare-metal firmware & device drivers",
+        "Bit manipulation & memory management",
+        "JTAG / GDB low-level debugging"
+      ],
+      "usesExistingSkills": [
+        "C/C++",
+        "ESP32",
+        "Arduino"
+      ],
+      "stack": [
+        "FreeRTOS",
+        "ESP-IDF",
+        "C"
+      ]
+    },
+    {
+      "id": "embedded-linux-gateway",
+      "title": "Embedded Linux home-lab gateway",
+      "rank": 78,
+      "difficulty": "intermediate",
+      "summary": "A Raspberry Pi gateway running network services you configure and troubleshoot at the protocol level.",
+      "closesGaps": [
+        "Linux / Unix systems programming & shell scripting",
+        "TCP/IP networking & IP protocols (DNS, DHCP, NTP, SMTP, SNMP)",
+        "Linux networking (bridging, routing)",
+        "Embedded Linux / Yocto"
+      ],
+      "usesExistingSkills": [
+        "Python",
+        "Raspberry Pi",
+        "Docker"
+      ],
+      "stack": [
+        "Linux",
+        "systemd",
+        "bash",
+        "C"
+      ]
+    },
+    {
+      "id": "ros2-rover",
+      "title": "ROS 2 autonomous rover",
+      "rank": 76,
+      "difficulty": "ambitious",
+      "summary": "A small rover that maps, plans paths, and navigates autonomously on a robotics middleware stack.",
+      "closesGaps": [
+        "ROS / robotics middleware",
+        "Motion planning & controls",
+        "Multi-core / multi-processor systems"
+      ],
+      "usesExistingSkills": [
+        "Python",
+        "C/C++",
+        "OpenCV",
+        "Kalman Filter",
+        "Raspberry Pi"
+      ],
+      "stack": [
+        "ROS 2",
+        "Nav2",
+        "Gazebo"
+      ]
+    },
+    {
+      "id": "native-mobile-companion",
+      "title": "Native mobile companion app",
+      "rank": 72,
+      "difficulty": "intermediate",
+      "summary": "A native iOS or Android app with on-device persistence, async networking, and a REST backend.",
+      "closesGaps": [
+        "Native Mobile Development (iOS/Android SDK)",
+        "Swift",
+        "Kotlin",
+        "Core Data",
+        "Multithreaded / Async Programming",
+        "Objective-C"
+      ],
+      "usesExistingSkills": [
+        "React Native",
+        "TypeScript",
+        "FastAPI"
+      ],
+      "stack": [
+        "SwiftUI / Jetpack Compose",
+        "Core Data / Room",
+        "async-await"
+      ]
+    },
+    {
+      "id": "dsa-visualizer",
+      "title": "Open-source DSA visualizer",
+      "rank": 70,
+      "difficulty": "starter",
+      "summary": "An interactive visualizer for segment trees, graph algorithms, and DP — released as an open-source repo.",
+      "closesGaps": [
+        "Advanced DSA (segment trees, graphs, DP)",
+        "Open-source contributions",
+        "Bit manipulation & memory management"
+      ],
+      "usesExistingSkills": [
+        "TypeScript",
+        "React",
+        "Three.js"
+      ],
+      "stack": [
+        "TypeScript",
+        "React",
+        "D3"
+      ]
+    },
+    {
+      "id": "do178c-avionics-demo",
+      "title": "Safety-critical avionics demo",
+      "rank": 68,
+      "difficulty": "ambitious",
+      "summary": "A small avionics-style module built under a DO-178C-flavored process: requirements, MISRA C, and traceable tests.",
+      "closesGaps": [
+        "DO-178C / safety-critical avionics SDLC",
+        "MISRA C / bare-metal driver development",
+        "Requirements-based verification & testing",
+        "RTOS (VxWorks / INTEGRITY / Deos)",
+        "Avionics architectures (ARINC 653 / IMA / ARINC 429)"
+      ],
+      "usesExistingSkills": [
+        "C/C++",
+        "ESP32"
+      ],
+      "stack": [
+        "C",
+        "FreeRTOS",
+        "Unity/Ceedling test"
+      ]
     }
   ]
 }

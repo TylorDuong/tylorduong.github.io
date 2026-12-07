@@ -6,10 +6,12 @@ import { ENTITIES, validate, guessCategory } from "../tools/content-schema.js";
 import { api } from "./api";
 import { Button, Field, Text, Area, ListEditor, TagInput, Select } from "./ui";
 import { input } from "./styles";
-import { ProjectForm, ExperienceForm, TestimonialForm } from "./forms";
+import { ProjectForm, ExperienceForm, TestimonialForm, GameAssetForm } from "./forms";
 import { Publish } from "./Publish";
 import { DeployedPublish } from "./DeployedPublish";
 import { ResumePane } from "./ResumePane";
+import { GapsPane } from "./GapsPane";
+import { JobsPane } from "./JobsPane";
 import { Login } from "./Login";
 import { hasToken, clearToken } from "./auth";
 
@@ -26,6 +28,10 @@ const TABS = [
   ["metrics", "Metrics"],
   ["profile", "Profile"],
   ["resume-profiles", "Résumé"],
+  ["game-assets", "Game Assets"],
+  ["game-profile", "Game Profile"],
+  ["jobs", "Jobs"],
+  ["skill-gaps", "Skill Gaps"],
   ["publish", "Publish"],
 ];
 
@@ -43,6 +49,14 @@ const blankExperience = () => ({
 });
 
 const blankTestimonial = () => ({ id: "", quote: "", author: "", role: "", avatar: "" });
+
+const blankGameAsset = () => ({
+  id: "", title: "", category: "Concept", accent: "#2f7d4f",
+  start: new Date().toISOString().slice(0, 7), end: null, pin: null,
+  summary: "", description: "", cover: "", link: "", tech: [],
+  artifacts: [{ stage: "Concept", type: "image", src: "", caption: "" }],
+  resume: { include: true, order: null },
+});
 
 export default function App() {
   const [tab, setTab] = useState("projects");
@@ -191,7 +205,7 @@ export default function App() {
     const i = list.findIndex((r) => r.id === recId);
     const out = {};
     for (const e of errors[entity] || []) {
-      const m = e.path.match(/^\w+\[(\d+)\]\.(.+)$/);
+      const m = e.path.match(/^[\w-]+\[(\d+)\]\.(.+)$/);
       if (m && Number(m[1]) === i) out[m[2]] = e.message;
     }
     return out;
@@ -273,6 +287,27 @@ export default function App() {
         {tab === "metrics" && <MetricsPane doc={doc("metrics")} setDoc={(v) => setDoc("metrics", v)} />}
         {tab === "profile" && <ProfilePane doc={doc("profile")} setDoc={(v) => setDoc("profile", v)} ctx={ctx} />}
         {tab === "resume-profiles" && <ResumePane doc={doc("resume-profiles")} setDoc={(v) => setDoc("resume-profiles", v)} />}
+
+        {tab === "game-assets" && (
+          <ListPane
+            entity="game-assets"
+            items={doc("game-assets")}
+            setItems={(v) => setDoc("game-assets", v)}
+            selected={sel["game-assets"]}
+            onSelect={(id) => setSel((s) => ({ ...s, "game-assets": id }))}
+            labelOf={(a) => a.title || "(untitled)"}
+            subOf={(a) => `${a.category || "?"} · ${a.start || "?"}`}
+            make={blankGameAsset}
+            sort={byRecency}
+            render={(rec, patch) => (
+              <GameAssetForm rec={rec} all={doc("game-assets")} patch={patch} ctx={{ ...ctx, errorsFor: errorsFor("game-assets") }} />
+            )}
+          />
+        )}
+        {tab === "game-profile" && <GameProfilePane doc={doc("game-profile")} setDoc={(v) => setDoc("game-profile", v)} />}
+
+        {tab === "jobs" && <JobsPane deployed={DEPLOYED} onToast={setToast} />}
+        {tab === "skill-gaps" && <GapsPane deployed={DEPLOYED} onToast={setToast} />}
         {tab === "publish" && (DEPLOYED
           ? <DeployedPublish dirty={dirty} onSaveAll={saveAll} />
           : <Publish dirty={dirty} onSaveAll={saveAll} />)}
@@ -535,6 +570,41 @@ function SkillsPane({ doc, setDoc }) {
           />
         </Field>
       ))}
+    </div>
+  );
+}
+
+function GameProfilePane({ doc, setDoc }) {
+  const links = doc.links || {};
+  const setLink = (k, v) => setDoc({ ...doc, links: { ...links, [k]: v } });
+  const two = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 };
+
+  return (
+    <div style={{ maxWidth: 900 }}>
+      <div style={two}>
+        <Field label="Name"><Text value={doc.name} onChange={(v) => setDoc({ ...doc, name: v })} /></Field>
+        <Field label="Résumé URL" hint="The game-dev résumé download."><Text value={doc.resumeUrl} onChange={(v) => setDoc({ ...doc, resumeUrl: v })} placeholder="/game-resume/" /></Field>
+      </div>
+      <Field label="Kicker" hint="Small label above the headline on /game.">
+        <Text value={doc.kicker} onChange={(v) => setDoc({ ...doc, kicker: v })} />
+      </Field>
+      <Field label="Tagline" hint="The big headline on /game.">
+        <Area value={doc.tagline} rows={2} onChange={(v) => setDoc({ ...doc, tagline: v })} />
+      </Field>
+      <Field label="About paragraphs">
+        <ListEditor value={doc.about || []} onChange={(v) => setDoc({ ...doc, about: v })} rows={3} />
+      </Field>
+      <Field label="Disciplines" hint="Shown as chips in the hero.">
+        <ListEditor value={doc.disciplines || []} onChange={(v) => setDoc({ ...doc, disciplines: v })} rows={1} />
+      </Field>
+
+      <div style={mono({ fontSize: 12, margin: "24px 0 12px", borderBottom: `2px solid ${C.ink}`, paddingBottom: 6 })}>Links &amp; contact</div>
+      <div style={two}>
+        <Field label="ArtStation"><Text value={links.artstation ?? ""} onChange={(v) => setLink("artstation", v)} placeholder="https://artstation.com/…" /></Field>
+        <Field label="YouTube"><Text value={links.youtube ?? ""} onChange={(v) => setLink("youtube", v)} placeholder="https://youtube.com/@…" /></Field>
+        <Field label="itch.io"><Text value={links.itch ?? ""} onChange={(v) => setLink("itch", v)} placeholder="https://itch.io/…" /></Field>
+        <Field label="Contact email"><Text value={doc.contact?.email ?? ""} onChange={(v) => setDoc({ ...doc, contact: { ...doc.contact, email: v } })} /></Field>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Creative / game portfolio — global styles.
+   A separate, light "studio" system (white / ink #111), kept
+   apart from the SWE site's Deckplate paper/rust globals in
+   src/index.css. Components carry their styling inline via the
+   G tokens in src/game/theme.js; this file is only the globals.
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #111111;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(17, 17, 17, 0.12);
+}
+
+button {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hover underline for the thin mono links. */
+.g-link {
+  position: relative;
+  transition: color 0.2s;
+}
+.g-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.g-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Asset card lift. */
+.g-card {
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.g-card:hover {
+  transform: translateY(-4px);
+}
+.g-card img {
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.g-card:hover img {
+  transform: scale(1.03);
+}
+
+/* ============ RESPONSIVE LAYER ============ */
+@media (max-width: 900px) {
+  [data-g="gallery-grid"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  [data-g="hero-h1"] {
+    font-size: 48px !important;
+  }
+  [data-g="topbar"] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  [data-g="wrap"] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-g="gallery-grid"] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-g="hero-h1"] {
+    font-size: 36px !important;
+  }
+  [data-g="asset-h1"] {
+    font-size: 40px !important;
+  }
+  [data-g="topbar-links"] {
+    gap: 16px !important;
+  }
+  [data-g="wrap"],
+  [data-g="topbar"] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}

@@ -54,16 +54,19 @@ export const experiences = [...experiencesRaw].sort(byRecency).map((e) => ({
 
 /* ------------------------------------------------------------------ skills */
 
-export const skillGroups = skillCategories;
+// The SWE site shows only its own categories — game/art/audio categories
+// (portfolio: "game") live on /game, not here.
+export const skillGroups = skillCategories.filter((g) => g.portfolio !== "game");
 
 // Flat list, back-compatible with the original `skills` export.
 export const skills = skillGroups.flatMap((g) => g.items);
 
-// Union of every skill and every tech tag used anywhere — powers autocomplete
-// in the admin tool.
+// Union of every skill (ACROSS all portfolios, incl. game) and every tech tag
+// used anywhere — powers autocomplete in the admin tool, which edits both
+// portfolios, so it must still surface game tools like Blender/Maya/FL Studio.
 export const allTech = [
   ...new Set([
-    ...skills,
+    ...skillCategories.flatMap((g) => g.items),
     ...projectsRaw.flatMap((p) => p.tech),
     ...experiencesRaw.flatMap((e) => e.tech),
   ]),

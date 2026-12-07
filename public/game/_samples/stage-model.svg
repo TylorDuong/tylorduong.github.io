@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Model stage placeholder">
+  <rect width="1600" height="1000" fill="#f4f3f0"/>
+  <rect x="1" y="1" width="1598" height="998" fill="none" stroke="#e0ded8"/>
+  <g fill="none" stroke="#cfccc4" stroke-width="3">
+    <polygon points="800,300 1020,430 1020,680 800,810 580,680 580,430"/>
+    <line x1="800" y1="300" x2="800" y2="810"/>
+    <line x1="580" y1="430" x2="1020" y2="680"/>
+    <line x1="1020" y1="430" x2="580" y2="680"/>
+  </g>
+  <text x="800" y="900" text-anchor="middle" font-family="'Space Mono', monospace" font-size="40" fill="#b4b0a6" letter-spacing="4">MODEL — PLACEHOLDER</text>
+</svg>

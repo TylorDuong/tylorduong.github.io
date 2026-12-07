@@ -2,7 +2,264 @@
 
 Working notes for Claude Code. Updated on task completion.
 
-## Last task — Added a CV page (/cv/) + a CV download button on the main page
+## Last task — Scraped two real itch.io games into the `/game` portfolio (+ optional play-link field)
+
+Added the candidate's two actual games (from `underscoreturt.itch.io`) as the first two real entries in
+the creative portfolio, replacing nothing — they lead the gallery ahead of the 4 placeholder samples.
+
+- **Scraped (WebFetch)** both itch pages for title/description/genre/tools/credits/tags:
+  - **Zomburgerz** (`zomburgerz`) — solo Unity cooking sim, "humans eat the zombies" food-truck, NoPoly's
+    Game Jam #1 (Roles Reversed / Zombie). category `Other`, accent `#5c8a3a`, pin 1.
+  - **12 Counts To Midnight** (`12-counts-to-midnight`) — Unity bullet-hell movement shooter for GMTK Game
+    Jam 2026; co-dev Ian Kung, art Nico Castagna. category `Other`, accent `#4a3b8f`, pin 2.
+  - Both `tech: [Unity, C#, Pixel Art]`, "No generative AI" noted. **Dates are ESTIMATES** (itch didn't
+    expose publish dates — Zomburgerz 2026-09, 12-Counts 2026-07 from the jam); each description + the
+    admin flags "confirm the month." Bumped placeholder `forest-guardian` pin 1→3 so real games lead.
+- **Covers:** two placeholder SVGs at `public/game/cover-{zomburgerz,12-counts-to-midnight}.svg` (same
+  style as `_samples`, marked "GAME · PLACEHOLDER"). Each entry seeds ONE placeholder "Screenshot" image
+  artifact (schema needs ≥1) pointing at its cover — user replaces with real screenshots/clips in admin.
+- **NEW optional `link` field on game assets** (the one thing a game page needs that the asset-pipeline
+  model lacked): `content-schema.js` validates it as an http(s) URL; `src/game/GameApp.jsx` renders a
+  **"Play ↗"** button in the breakdown view when set (data.js passes it through via the `...a` spread);
+  `admin/forms.jsx` GameAssetForm got a "Play / external link" field; `blankGameAsset()` seeds `link: ""`.
+  Both games link to their itch.io page. Also set `game-profile.json` `links.itch` → the creator page so
+  the /game top-bar + footer "itch.io" link appears.
+- **Verified:** `check-content.mjs` OK (14 projects / 12 experiences — game-assets aren't in its scan but
+  JSON is well-formed + schema-valid); `npm run lint` clean; `npm run build` clean; no `__admin` in
+  `dist/`; both covers shipped to `dist/game/`. **NOT done:** real browser visual pass (Chrome ext not
+  connected); real screenshots/gameplay + confirmed release months (user adds via admin). Nothing
+  committed/pushed.
+
+## Previous task — Added a `/game` creative-work portfolio (page + admin + résumé + pipeline track)
+
+Built a second, visually distinct portfolio for creative work (game assets, 3D, concept art, music)
+at **`tylorduong.dev/game`**, per the approved plan `C:\Users\tduon\.claude\plans\plan-out-adding-a-replicated-gray.md`.
+White/minimal Apple-Nothing aesthetic, fully separate from the SWE Deckplate theme. Six phases, all
+lint+build clean, `__admin` absent from `dist/`, `check-content.mjs` OK (14 projects / 12 experiences).
+
+**Content model (2 new ENTITIES + skills):**
+- `content/game-assets.json` — gallery items with nested `artifacts[]` (`{stage,type,src,caption}`,
+  type ∈ image|video|audio|model). Reuses `start/end/pin` + `resume.{include,order}`. Seeded **4
+  samples** (Character/Environment/Prop/Music) referencing SVG placeholders in `public/game/_samples/`
+  (9 SVGs) + SoundHelix/YouTube URLs for audio/video artifacts.
+- `content/game-profile.json` — hero/about/links/contact for the /game page + résumé.
+- `content/skills.json` — added `portfolio` tag to every category (`swe` default); new `game`-tagged
+  categories **Game & 3D** (Unity, Unreal, Blender, Maya, ZBrush — Unity/Blender **moved** out of
+  hardware), **Art & Animation**, **Audio**. `tools/content-schema.js`: new ENTITIES + validate cases
+  (`ASSET_CATEGORIES`, `ARTIFACT_TYPES`) + guessCategory hints (game/art/audio before hardware).
+
+**Pages (new Vite entries — `game`, `gameResume` in `vite.config.js`):**
+- `src/game/` — own `theme.js` (light tokens), `game.css`, `data.js` (derives `gameAssets`,
+  `gameResumeAssets`, `gameSkillGroups`, `gameProfile`; reuses `@/lib/dates` + `@/lib/video`),
+  `GameApp.jsx` (gallery + breakdown screens, `?asset=` deep-link + popstate, prev/next),
+  `components/Artifact.jsx` (switches on type; video→iframe, audio→`<audio>`, model→still/download).
+- `src/game/GameResume.jsx` + `resume-main.jsx` + `game-resume/index.html` — data-driven print page
+  reusing `src/resume/print.css` (`r-*` classes).
+- Portfolio toggle: `src/layout/Navbar.jsx` "Creative ↗" (desktop links + mobile drawer) → `/game/`;
+  /game TopBar "Software ↗" → `/`. `src/data.js` filters `portfolio!=="game"` out of the SWE skills
+  section; `allTech` still unions **all** categories (admin autocomplete needs game tools).
+
+**Admin (one editor, both portfolios):** `admin/App.jsx` new tabs **Game Assets** (ListPane +
+`GameAssetForm`) and **Game Profile** (`GameProfilePane`); `blankGameAsset()`; errorsFor regex now
+`[\w-]+` (hyphenated entity paths). `admin/forms.jsx` `GameAssetForm` + repeatable `ArtifactEditor`
+(image/model→ImageDrop kind `game`, video/audio→URL). New upload kind **`game`** → `public/game/` in
+`tools/vite-plugin-admin.js` UPLOAD_DIRS + `admin/github-api.js` dir map.
+
+**Jobs/Skill-Gaps — SEPARATE FILES PER TRACK** (user chose this over tagging): new root files
+`applications-game.json`, `APPLICATIONS-GAME.md`, `skill-gaps-game.json`, `SKILL_GAPS-GAME.md` (seeded
+empty via the scripts). `gap-upsert.mjs` + `app-registry.mjs` take **`--track swe|game`** (default swe
+= original paths). API parameterized by `?track=`: `tools/vite-plugin-admin.js` GET/PUT /gaps +
+/applications (GAP_FILES/APP_FILES maps + `trackOf`), `admin/api.js` + `admin/github-api.js`
+`gaps(track)`/`applications(track)`/save*. Admin **Software | Creative** `TrackToggle` (exported from
+`GapsPane.jsx`, reused in `JobsPane.jsx`) reloads the right track; deployed "Refresh gaps" gated to
+swe. Skill docs (`evaluate-job-accuracy`, `process-jobs`, `update-skill-gaps`) document `--track game`.
+This is the clean home for art roles like the Riot concept-art job (kept off the SWE gap tracker).
+
+**Verified:** lint + build clean; `dist/game/` + `dist/game-resume/` emitted; no `__admin` in `dist/`;
+track files absent from `dist/`; `check-content.mjs` OK. Live dev: `/game/` + `/game-resume/` → 200;
+admin `GET /content` includes game-assets (4) + game-profile; `GET /gaps?track=game` +
+`/applications?track=game` serve the game files; default swe routes still serve 46 gaps. Game-track
+scripts tested with a real Riot payload (wrote only `-game` files, SWE untouched) then reset to empty.
+**NOT done:** real browser visual pass of the Apple/Nothing aesthetic + breakdown layout (Chrome
+extension not connected). Nothing committed/pushed. SoundHelix/YouTube artifact URLs are placeholders —
+replace with real assets via the admin Game Assets tab.
+
+## Previous task — Ran /process-jobs on the queued Riot concept-art job
+
+Processed the single queued application (`applications.json`) via the `process-jobs` pipeline.
+
+- **Job:** Riot Games — "Concept Art Intern, Teamfight Tactics" (Summer 2027, remote, $36.49/hr,
+  deadline Jan 4 2027). The queued `jd` was only the URL, so WebFetched the posting for the real JD.
+- **It's an art role, not SWE.** Required stack = Photoshop/digital painting, concept art +
+  orthographs, character/creature/prop design, color theory & value structure, anatomy/art direction,
+  ArtStation portfolio. Candidate is a CS student with none of the craft (Figma/Blender/Unity/Three.js
+  are tooling adjacency only).
+- **Scored 34/100** (stack 3 / impact 6 / domain 4 / ats 12 / edu 9). Categorical mismatch — the only
+  written reqs met are enrolled + grad-2028 + US-authorized. `status: queued → scored`. **No tailored
+  profile** (fit < 70, and no résumé selection can turn a software portfolio into a concept-art one —
+  flagged "tailor doesn't apply", not "tailor on request").
+- **Deliberate deviation:** did NOT run `gap-upsert` / touch `skill-gaps.json`. Those art skills would
+  pollute the SWE-oriented gap tracker (update-skill-gaps would rank "digital painting" as something to
+  learn). Kept the 6 art gaps as chips on the application **card** (`matchedGaps`) instead, documenting
+  the low fit without corrupting the learning plan. **Offer standing:** upsert them if the user wants.
+- **Recorded** via `app-registry.mjs`: `applications.json` updated (0 new, 1 updated, 0 queued,
+  `lastProcessed` 2026-12-01), `APPLICATIONS.md` scoreboard regenerated. Research summary persisted on
+  the card. Nothing committed/pushed. Temp payload cleaned up.
+
+## Previous task — Batch Jobs pipeline (Pass 2) + "run this skill" UI indicators
+
+Built the batch job-application pipeline (FUTURE_PLANS Phase 14/15, made real with the Claude-Code
+engine) + added skill-staleness indicators across the career tabs.
+
+**Registry (career meta at repo root — out of `content/`/`ENTITIES`/build, same rule as skill-gaps):**
+- `applications.json` (`{version,updated,lastProcessed,applications[]}`) — one record per job:
+  `jobKey`, url, title, company/role, `jd`, `status` (queued→scored→tailored→applied→interviewing→
+  offer/rejected/skipped), `fit`+`breakdown`, `profileId`, `matchedGaps[]`, `projectIdeaIds[]`,
+  **persisted `research`** summary, `history[]`. Seeded empty.
+- `tools/job-key.js` (pure, shared browser+node): `deriveJobKey` (ATS-url / text-hash), `contentHash`,
+  `parseJobsInput` (splits a pasted blob on `---`, or one-URL-per-line, else single job), `makeQueuedJob`.
+- `tools/applications-view.js` (pure): renders `APPLICATIONS.md` (queued list + scoreboard). Sibling of
+  skill-gaps-view.
+- `.claude/skills/process-jobs/scripts/app-registry.mjs` (zero-dep): upserts processed results by
+  `jobKey` (queued→tailored/scored, never dups), appends score history, stamps `lastProcessed`, regen md.
+
+**Skill `.claude/skills/process-jobs/SKILL.md`** (`/process-jobs`): reads `status:"queued"` from
+applications.json; per job (cap 5, fit-gated ≥70) runs evaluate-job-accuracy + resume-from-jd, keeps the
+**research summary** (normally discarded), writes results via app-registry. Runs in Claude Code (local
+or claude.ai/code online) — the chosen "engine now, Actions auto-runner later".
+
+**API:** vite plugin `GET/PUT /applications` (regen APPLICATIONS.md); `api.js` localApi
+`applications()`/`saveApplications()`; `github-api.js` same — and here the deployed admin **does write**
+(queueing a job from anywhere is the point; the commit triggers deploy, then you run process-jobs).
+
+**Admin `admin/JobsPane.jsx` + Jobs tab:** paste box (one/many via `---`) → queues records (dedup by
+jobKey) → Save. Job **cards** show fit chip, status select, breakdown, tailored-résumé link, matched-gap
+chips, suggested-project chips (ids resolved to titles via gaps), and the research summary. Queued cards
+say "run /process-jobs".
+
+**UI indicators (the "when to run a skill" ask):** new reusable `admin/SkillStatus.jsx` banner — shows
+last-run date or **"not run yet"** + the exact command to run (`/process-jobs`, `/update-skill-gaps`),
+turning rust/attention-toned when stale. Wired into the Jobs tab (queued-count attention) and the Skill
+Gaps tab. For gaps, `gap-upsert.mjs` now stamps **`lastRefreshed`** only on a refresh — so until the user
+runs `/update-skill-gaps`, the banner reads "ranks are seeded defaults — not computed yet" (exactly the
+requested indicator).
+
+**Verified:** lint + build clean; `grep -ril __admin dist/` empty; applications.json/APPLICATIONS.md/
+skill-gaps.json/SKILL_GAPS.md all absent from `dist/`. app-registry tested (queued job upserted by
+jobKey → tailored, history + lastProcessed stamped, md regen) then restored to empty seed. Live
+`GET/PUT /applications` + `GET /gaps` all 200; PUT regenerates the md; concurrency 409 pattern shared.
+**NOT done:** visual browser check (Chrome extension not connected); deployed Jobs write commits only the
+JSON (md regenerates on next process-jobs). Nothing committed/pushed. Pre-existing uncommitted
+`content/experiences.json` untouched.
+
+### Deferred (capstone, not built): GitHub Actions auto-runner for process-jobs
+A `process-jobs.yml` triggered when queued entries land, running the batch skill headless so pasting
+auto-processes with no Claude Code. Reuses the refresh-gaps.yml pattern. See plan file.
+
+## Previous task — Gap ranking + project ideas + update-skill-gaps skill + Actions refresh (Pass 1 of 2)
+
+Extended the Skill Gaps system per a planned 2-pass build (plan:
+`C:\Users\tduon\.claude\plans\frolicking-jumping-meteor.md`). **Pass 1 (this task) done; Pass 2 (batch
+Jobs page) designed in the plan, NOT built.**
+
+**Data model (`skill-gaps.json`):** each gap gained **`rank`** (0–100, sortable) and a new top-level
+**`projectIdeas[]`** (`{id,title,summary,closesGaps[],usesExistingSkills[],stack[],difficulty,rank}`).
+Backfilled all 46 gaps with a seeded rank (deterministic: priority base + demand + jd bump) and **10
+curated project ideas** that each close several gaps and reuse the candidate's existing skills — every
+`closesGaps` entry validated to an exact gap name. (One-off `tmp-backfill-rank.mjs`, run then deleted.)
+
+**Shared renderer (`tools/skill-gaps-view.js`):** exported `byRank` comparator; `renderView` now sorts
+gaps by rank, adds a **Rank** column + a **## Project ideas** table.
+
+**`gap-upsert.mjs` — now two modes.** Evaluation (payload has `run`) = old behavior (bump demand, union
+role, append run). **Refresh (payload omits `run`)** = patch gap fields in place (rank etc.) + upsert
+`projectIdeas` by id, but **never** bumps demand / touches roles / adds an evaluations row — so
+re-ranking can't inflate the data. Accepts `rank` on gaps; upserts ideas by `id` preserving edits.
+Verified both modes on backups (rank update, resources preserved, idea upsert, refresh leaves
+demand/runs untouched), then restored to clean (46 gaps / 7 runs / 10 ideas).
+
+**New skill `.claude/skills/update-skill-gaps/SKILL.md`** (`/update-skill-gaps`): manually run;
+recomputes each gap's rank (job-relevance × complementarity, judgment) + regenerates project ideas,
+using tracked runs + a WebSearch; writes via gap-upsert in **refresh mode** (no `run`). Keeps the
+expensive reasoning on-demand; the admin viewer stays a free read. `evaluate-job-accuracy/SKILL.md`
+also now emits a `rank` per gap.
+
+**Admin (`admin/GapsPane.jsx`):** added a **Sort by** control (Rank/Demand/Priority/Status, default
+Rank), a **rank chip** on each gap card, a **Project ideas** section (idea cards with gap-chips +
+your-skills chips + stack), and a deployed-only **"Refresh gaps & ideas"** button that dispatches the
+new workflow. `admin/github-api.js` gained `refreshGaps()` (POST workflow_dispatch); `admin/api.js`
+localApi has a rejecting stub (local = run the skill in Claude Code).
+
+**Online trigger `.github/workflows/refresh-gaps.yml`** (`workflow_dispatch`): installs the Claude Code
+CLI, runs `claude -p "...update-skill-gaps..."` with `ANTHROPIC_API_KEY`, commits skill-gaps.json +
+SKILL_GAPS.md. The skill is canonical; the workflow just invokes it headless (also proves the pattern
+for Pass 2's batch auto-runner).
+
+**Verified:** `npm run lint` + `npm run build` clean; `grep -ril __admin dist/` empty; gap files absent
+from `dist/`; live `GET /gaps` serves rank + projectIdeas. **NOT done / USER:** visual browser check of
+the Skill Gaps tab (Chrome extension not connected here); add the **`ANTHROPIC_API_KEY`** repo secret +
+ensure the admin PAT has **Actions: write** for the Refresh button; Actions path unverifiable from here
+(no `gh`/secret). Nothing committed/pushed. Pre-existing uncommitted `content/experiences.json` left
+untouched.
+
+### Pass 2 (NEXT, designed only) — batch Jobs page
+Paste one/many jobs → run the full pipeline per job (research → tailor résumé → score → gaps → ideas)
+via Claude Code (local or claude.ai/code online) → per-job **card view** of all artifacts. New
+`applications.json` + `scripts/app-registry.mjs` (dedup, mirrors gap-upsert; makes FUTURE_PLANS Phase
+14/15 real), a `process-jobs` skill, and an admin **Jobs** tab. Must persist the research summary per
+job (currently discarded). GitHub Actions auto-runner deferred. See the plan file for detail.
+
+## Previous task — Skill Gaps admin tab + learning-resource/certification suggestions
+
+Added an in-app way to view the skills scraped as "missing" by the résumé pipeline
+(`resume-from-jd` → `evaluate-job-accuracy` → `skill-gaps.json`/`SKILL_GAPS.md`), with suggested
+**learning resources + certifications** per gap and a learning-status tracker. Lives in the admin
+(`/admin/`), NOT a public page — the gap list is private career meta (also kept out of `content/`,
+`ENTITIES`, and the build, as before).
+
+**Data model:** each gap in `skill-gaps.json` gained optional `resources` (`{label,url,type}`,
+type ∈ course/docs/book/roadmap/tutorial/video) and `certifications` (`{label,url,provider}`).
+**Backfilled all 46 existing gaps** with researched, mostly-free canonical sources + a real cert
+where one exists (AWS Dev Associate, Confluent Kafka, LFCS, CompTIA Network+, Oracle Java SE,
+Redis, ISTQB, Databricks Spark, Spring). Gaps with no genuine cert have `certifications: []`.
+
+**Shared renderer (NEW `tools/skill-gaps-view.js`):** `renderView(data,{eol})` extracted out of
+`gap-upsert.mjs` — dependency-free (pure strings, doesn't import the JSON) so the node script, the
+dev Vite plugin, AND the browser admin bundle all share one definition of `SKILL_GAPS.md`. Added a
+**Learn** column (resource/cert markdown links, `<br>`-separated).
+
+**`gap-upsert.mjs`:** imports the shared renderer (inlined copy deleted); accepts + merges
+`resources`/`certifications` — fills them only when a gap has none yet (never regresses hand-picked
+links), mirroring the existing "preserve user-edited status" rule. Payload doc comment updated.
+`SKILL.md` step-5/6/7 updated to tell the skill to emit 1–2 resources + 0–1 real cert per gap.
+
+**API plumbing** (`skill-gaps.json` is NOT an entity → its own routes):
+- `tools/vite-plugin-admin.js`: `GET /gaps` + `PUT /gaps` (mtime concurrency, atomic write, then
+  regenerates `SKILL_GAPS.md` via the shared renderer). Backups land in gitignored `content/.backups`.
+- `admin/api.js`: `gaps()` / `saveGaps()` on `localApi`.
+- `admin/github-api.js`: `gaps()` reads `skill-gaps.json` via the Contents API; `saveGaps()` throws
+  (deployed admin is **read-only** for gaps — keeps career-meta commits out of the deploy trigger).
+
+**UI:** `admin/App.jsx` → new `["skill-gaps","Skill Gaps"]` tab (not in `ENTITIES`, so the entity
+save-bar ignores it). `admin/GapsPane.jsx` (NEW) — self-contained: loads via `api.gaps()`, ranked
+gap cards (badges, note, "seen for", Learn links), a 3-way status picker (not-started/learning/done,
+disabled+noted when deployed), filters (status/priority/category), recent-evaluations table, own
+Save button. Reuses `@/lib/theme`, `@/lib/Hover`, `./ui` primitives.
+
+**Verified:** `npm run lint` clean (0/0), `npm run build` clean, `grep -ril __admin dist/` empty,
+`skill-gaps.json`/`SKILL_GAPS.md` NOT copied into `dist/` (the "skill-gaps" string in
+`dist/assets/admin-*.js` is just the runtime fetch path in the shipped admin — expected). Live-tested
+on `npm run dev`: `GET /gaps` returns 46 gaps + resources + mtime; `PUT /gaps` writes the JSON and
+regenerates the md (status→learning reflected); stale mtime → 409. `gap-upsert.mjs` re-run with a
+sample payload confirmed resources preserved (not overwritten), demand bumped, new gap stored +
+rendered. All test mutations restored (back to 46 gaps / 7 runs, statuses not-started).
+
+**NOT done:** not visually checked in a real browser (confirm the Skill Gaps tab renders via
+`npm run admin` → `/admin/`). Nothing committed/pushed (per usual). Deployed gap-status editing is
+intentionally out of scope (local admin only). The pre-existing uncommitted `content/experiences.json`
+change was left untouched.
+
+## Previous task — Added a CV page (/cv/) + a CV download button on the main page
 
 Re-added a comprehensive CV, built by **reusing the résumé component** rather than a separate page
 tree (the old `src/cv/` was deleted earlier; this is leaner):
