@@ -1,0 +1,1 @@
+import{c as e,l as t,u as n}from"./video-DraRLAx7.js";import"./data-Cs4vbYrp.js";import"./selection-DNXCYPrY.js";import{t as r}from"./Resume-q2E9MAPt.js";/* empty css              */var i=n(),a=t(),o=e();(0,a.createRoot)(document.getElementById(`root`)).render((0,o.jsx)(i.StrictMode,{children:(0,o.jsx)(r,{})}));
