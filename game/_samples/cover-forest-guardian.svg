@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Forest Guardian placeholder cover">
+  <rect width="1200" height="900" fill="#2f7d4f"/>
+  <rect x="40" y="40" width="1120" height="820" fill="none" stroke="#ffffff" stroke-opacity="0.35"/>
+  <circle cx="600" cy="420" r="190" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="80" y="120" font-family="'Space Mono', monospace" font-size="24" fill="#ffffff" fill-opacity="0.65" letter-spacing="3">CHARACTER · SAMPLE</text>
+  <text x="80" y="800" font-family="'Inter Tight', sans-serif" font-weight="600" font-size="72" fill="#ffffff">Forest Guardian</text>
+</svg>

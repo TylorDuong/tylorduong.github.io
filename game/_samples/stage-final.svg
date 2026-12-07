@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Final stage placeholder">
+  <rect width="1600" height="1000" fill="#eceae4"/>
+  <rect x="1" y="1" width="1598" height="998" fill="none" stroke="#e0ded8"/>
+  <circle cx="800" cy="460" r="150" fill="#e0ddd4"/>
+  <rect x="420" y="640" width="760" height="40" fill="#e0ddd4"/>
+  <text x="800" y="880" text-anchor="middle" font-family="'Space Mono', monospace" font-size="40" fill="#b4b0a6" letter-spacing="4">FINAL — PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Score stage placeholder">
+  <rect width="1600" height="1000" fill="#f4f3f0"/>
+  <rect x="1" y="1" width="1598" height="998" fill="none" stroke="#e0ded8"/>
+  <g stroke="#cfccc4" stroke-width="3">
+    <line x1="300" y1="400" x2="1300" y2="400"/>
+    <line x1="300" y1="450" x2="1300" y2="450"/>
+    <line x1="300" y1="500" x2="1300" y2="500"/>
+    <line x1="300" y1="550" x2="1300" y2="550"/>
+    <line x1="300" y1="600" x2="1300" y2="600"/>
+  </g>
+  <g fill="#b4b0a6">
+    <circle cx="460" cy="550" r="16"/>
+    <circle cx="640" cy="500" r="16"/>
+    <circle cx="820" cy="450" r="16"/>
+    <circle cx="1000" cy="500" r="16"/>
+    <circle cx="1180" cy="550" r="16"/>
+  </g>
+  <text x="800" y="800" text-anchor="middle" font-family="'Space Mono', monospace" font-size="40" fill="#b4b0a6" letter-spacing="4">SCORE — PLACEHOLDER</text>
+</svg>
